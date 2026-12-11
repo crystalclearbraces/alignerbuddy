@@ -223,6 +223,7 @@
     ring.style.transform = "scale(" + (0.92 + 0.08 * (st.stage / stages())).toFixed(3) + ")";
 
     $("#stagenum").textContent = st.complete ? "المرحلة " + ar(stages()) + " من " + ar(stages()) : "المرحلة " + ar(st.stage) + " من " + ar(stages());
+    var _st = $("#stagetag"); if (_st) _st.textContent = $("#stagenum").textContent;
 
     var line = st.complete ? LINE.done : (fade > 0.05 ? LINE.late : (st.daysLeft <= 2 ? LINE.soon : LINE.ok));
     $("#say").textContent = line;

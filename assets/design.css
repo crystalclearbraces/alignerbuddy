@@ -231,14 +231,13 @@ footer{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.8;padding
 .obt{font-size:12.5px;color:var(--mut);font-weight:800}
 
 /* شرايط الاقتراحات سطر واحد بيتزحلق، مش بتاكل نص الشاشة */
-.buddy-chips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;
-  padding-bottom:4px;-webkit-overflow-scrolling:touch}
-.buddy-chips > *{flex:0 0 auto}
+.buddy-chips{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding-bottom:2px}
+.buddy-chips > *{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center}
 .buddy-demo{display:none}
 .buddysec{margin-bottom:8px}
 
 /* شاشة بادي قد الشاشة بالظبط: الشات ياخد الفاضي، والكتابة ثابتة تحت */
-#viewAsk{height:calc(100vh - 59px - 77px);height:calc(100dvh - 59px - 77px);
+#viewAsk{height:calc(100vh - 74px - 88px);height:calc(100dvh - 74px - 88px);
   padding:12px 0 0;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
 #viewAsk .buddysec{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin:0 14px 8px;overflow:hidden}
 #viewAsk .buddysec h2{margin:0 0 8px;flex:0 0 auto}
@@ -296,3 +295,184 @@ body:has(#viewAsk:not([hidden])) main{height:auto}
 .rprow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .rprow .btn{padding:13px 10px;font-size:14px}
 body.auth-open{overflow:hidden}
+
+/* ============================================================
+   جولة التلميع — روح التراكر، الشخصية في النص، مساحات مريحة،
+   ومحاذاة واحدة ثابتة لكل الكلام.
+   ============================================================ */
+
+/* ---- محاذاة واحدة: كل حاجة بتبدأ من نفس الناحية ---- */
+#viewBody,#viewAsk,#viewPass,main,.card,.scc,.planbar,.nowcard,details{
+  text-align:start;
+  text-wrap:pretty;
+}
+.card p,.scc span,.hint,.note,.bubble p,.lrow .mid{text-align:start}
+.fact,.factsbar .fact,.nowstage,.stagetag,.tab,.chip{text-align:center}
+/* الكلام ما يلمسش الحواف */
+.card{padding:22px 20px 18px;margin:16px 18px}
+.nowcard{margin:14px 18px 0;padding:18px 18px 16px}
+.planbar{margin:16px 18px 0;padding:14px 18px}
+.sechead{margin:26px 22px 10px}
+.stack{margin:0 18px;gap:14px}
+.scc{padding:16px 18px}
+body{padding-inline:0}
+
+/* ---- الشعار: حرف الـ C زي التراكر ---- */
+header.top .cmark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  background:conic-gradient(from 210deg,var(--blue) 0 62%,var(--lav-d) 62% 100%);
+  color:#fff;font-family:Cairo,sans-serif;font-weight:800;font-size:19px;
+  line-height:1;box-shadow:0 6px 16px rgba(28,111,168,.28);
+  margin-inline-end:8px;flex:0 0 auto;
+}
+header.top .logo{display:none}
+
+/* ---- الشخصية لوحدها وكبيرة في النص ---- */
+.bodycard{
+  margin:10px 14px 0;
+  padding:16px 16px 18px;
+  min-height:56vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:
+    radial-gradient(120% 80% at 50% 0%,#fff 0%,var(--blue-l) 46%,var(--lav) 100%);
+  border:1px solid #e6eefb;
+  border-radius:28px;
+  box-shadow:0 18px 44px rgba(28,111,168,.12);
+  position:relative;
+  overflow:hidden;
+}
+.bodycard::before{
+  content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(222,210,247,.55) 0%,rgba(222,210,247,0) 70%);
+  top:14%;inset-inline-start:50%;transform:translateX(50%);
+  pointer-events:none;
+}
+.stagetag{
+  align-self:center;
+  background:rgba(255,255,255,.9);
+  border:1px solid var(--lav-d);
+  color:#5b4a86;
+  font-size:11.5px;font-weight:800;
+  border-radius:999px;padding:5px 14px;
+  margin-bottom:6px;
+}
+.stagewrap{min-height:300px!important;width:100%;display:flex;align-items:center;justify-content:center}
+.stagewrap svg,.stagewrap canvas{max-height:300px;height:auto}
+.glowring{filter:drop-shadow(0 18px 28px rgba(28,111,168,.18))}
+.bodycard .bubble{
+  background:rgba(255,255,255,.92);
+  border:1px solid #e6eefb;
+  border-radius:20px;
+  padding:12px 16px;
+  margin-top:8px;
+  max-width:340px;
+}
+.bodycard .bubble p{font-size:15.5px;line-height:1.9}
+
+/* ---- التزامك: شريط واحد هادي تحت الشخصية ---- */
+.factsbar{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  margin:14px 18px 0;
+}
+.factsbar .fact{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:12px 8px;
+  display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 6px 18px rgba(18,52,77,.05);
+}
+.factsbar .fact b{font-size:16px;color:var(--blue);line-height:1.4}
+.factsbar .fact span{font-size:11px;color:var(--mut);line-height:1.5;margin-top:2px}
+
+/* ---- روح التراكر: حركة خفيفة وأشكال ---- */
+@keyframes ccRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ccFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ccGlow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+.view .card,.view .scc,.view .nowcard,.view .planbar{animation:ccRise .38s ease both}
+.bodycard{animation:none}
+.stagewrap{animation:ccFloat 6s ease-in-out infinite}
+.bodycard::before{animation:ccGlow 7s ease-in-out infinite}
+.scc:active{transform:scale(.985)}
+.scc{transition:transform .16s ease,box-shadow .16s ease}
+.scc .eb::before{content:"✦ ";color:var(--lav-d)}
+@media (prefers-reduced-motion:reduce){
+  .view .card,.view .scc,.view .nowcard,.view .planbar,.stagewrap,.bodycard::before{animation:none!important}
+}
+
+/* ---- الفيديو: إطار حقيقي مش زرار ---- */
+.scc.vid{
+  display:grid;grid-template-columns:1fr;gap:6px;
+  background:linear-gradient(160deg,#fff 0%,var(--lav) 100%);
+  border-color:var(--lav-d);
+  position:relative;
+}
+.scc.vid .play{
+  position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;
+  background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;box-shadow:0 10px 24px rgba(28,111,168,.3);
+}
+.scc.vid .eb{color:#5b4a86}
+
+/* ---- اسأل بادي: الأسئلة في مكان واحد بس ---- */
+#viewAsk .buddysec{padding-bottom:0}
+#stageqs[hidden]{display:none!important}
+.buddy-chips{margin:8px 0 0}
+
+/* الفيديو: الزرار ما يغطيش الكلام */
+.stack .scc.vid{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:52px 1fr;grid-auto-rows:min-content;
+  align-items:center;column-gap:14px;row-gap:2px;
+  padding:14px 18px;min-height:92px;
+}
+.stack .scc.vid .play{
+  position:static;transform:none;width:52px;height:52px;
+  grid-column:1;grid-row:1/span 3;margin:0;
+}
+.stack .scc.vid .eb{grid-column:2;grid-row:1}
+.stack .scc.vid .l1{grid-column:2;grid-row:2}
+.stack .scc.vid .l2{grid-column:2;grid-row:3}
+.scc.vid .l1,.scc.vid .l2,.scc.vid .eb{text-align:start;-webkit-line-clamp:2}
+/* أسئلة بادي: سطرين مرتبين بدل شريط بيتقطع */
+#viewAsk .buddy-chips{gap:8px;margin:6px 0 0}
+#viewAsk .buddy-chips > *{font-size:12.5px;line-height:1.5;padding:9px 14px;border-radius:14px}
+
+/* ---- فيديوهات العيادة: جزء من الشاشة مش زيادة مركّبة ---- */
+.videos{margin:22px 18px 0}
+.videos .sechead{margin:0 4px 10px}
+.vidgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vcard{
+  display:flex;flex-direction:column;gap:8px;
+  background:var(--white);border:1px solid var(--line);
+  border-radius:20px;padding:10px;text-decoration:none;
+  box-shadow:0 8px 22px rgba(18,52,77,.06);
+  transition:transform .16s ease;
+}
+.vcard:active{transform:scale(.985)}
+.vthumb{
+  position:relative;display:block;width:100%;aspect-ratio:16/9;
+  border-radius:14px;overflow:hidden;
+  background:linear-gradient(150deg,var(--blue-l),var(--lav));
+}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vplay{
+  position:absolute;inset-inline-start:8px;bottom:8px;
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(20,80,122,.92);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;
+}
+.vtime{
+  position:absolute;inset-inline-end:8px;bottom:8px;
+  background:rgba(18,52,77,.82);color:#fff;
+  font-size:10.5px;font-weight:800;border-radius:8px;padding:2px 7px;
+  direction:ltr;
+}
+.vtitle{
+  font-size:12.5px;font-weight:800;color:var(--navy);line-height:1.65;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}

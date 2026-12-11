@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AlignerBuddy · كريستال كلير</title>
 <meta name="theme-color" content="#eaf3fb">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.ytimg.com; connect-src 'self' https://alignerbuddy-bot.apathtojannah.workers.dev; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/cc-icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/cc-icon-32.png">
@@ -14,11 +14,12 @@
 <link rel="stylesheet" href="assets/home.css?v=5">
 <link rel="stylesheet" href="assets/ask-buddy.css?v=6">
 <link rel="stylesheet" href="assets/admin.css?v=4">
-<link rel="stylesheet" href="assets/design.css?v=6">
+<link rel="stylesheet" href="assets/design.css?v=7">
 </head>
 <body>
 
 <header class="top">
+  <span class="cmark" aria-hidden="true">C</span>
   <img class="logo" src="assets/logo.png" width="99" height="62" alt="Crystal Clear">
   <span class="appname">AlignerBuddy</span>
   <span class="trial">معاينة</span>
@@ -50,17 +51,8 @@
   <!-- ماي بودي -->
   <div class="view" id="viewBody">
 
-    <section class="planbar" id="planbar" aria-label="خطتك">
-      <div class="ptop"><span class="pstage">المرحلة ١ من ٢٠</span><span class="pday">اليوم ١</span><button class="editplan" id="editplan" type="button">تعديل</button></div>
-      <div class="pbar"><i></i></div>
-    </section>
-
-    <section class="nowcard" id="nowcard" aria-live="polite">
-      <div class="nowstage" id="nowstage">المرحلة ١ من ١٢</div>
-      <div class="nowdo" id="nowdo">النهاردة: حاجة واحدة بس</div>
-    </section>
-
     <section class="card bodycard" id="bodycard">
+      <div class="stagetag" id="stagetag">المرحلة ١ من ٣٦</div>
       <div class="stagewrap">
         <div class="glowring" id="ring"></div>
         <div id="charwrap"></div>
@@ -69,18 +61,34 @@
       <div class="bubble">
         <p id="say"></p>
       </div>
-      <div class="facts">
-        <div class="fact"><b id="f-aligner">1 / 20</b><span>اللي لبسته</span></div>
-        <div class="fact"><b id="f-expect">1 / 20</b><span>المفروض</span></div>
-        <div class="fact"><b id="f-late">0</b><span id="f-latecap">مفيش تأخير</span></div>
-      </div>
-      <div class="mood" id="mood"></div>
-      <button class="btn" id="confirm" type="button">لبست الاينر الجديد</button>
-      <p class="hint" id="hint"></p>
     </section>
+
+    <section class="nowcard" id="nowcard" aria-live="polite">
+      <div class="nowstage" id="nowstage">المرحلة ١ من ١٢</div>
+      <div class="nowdo" id="nowdo">النهاردة: حاجة واحدة بس</div>
+    </section>
+
+    <section class="factsbar" aria-label="التزامك">
+      <div class="fact"><b id="f-aligner">1 / 20</b><span>اللي لبسته</span></div>
+      <div class="fact"><b id="f-expect">1 / 20</b><span>المفروض</span></div>
+      <div class="fact"><b id="f-late">0</b><span id="f-latecap">مفيش تأخير</span></div>
+    </section>
+    <div class="mood" id="mood"></div>
+    <button class="btn" id="confirm" type="button">لبست الاينر الجديد</button>
+    <p class="hint" id="hint"></p>
 
     <div class="sechead"><h2>النهاردة</h2></div>
     <section class="stack" id="stack" aria-label="كروت النهاردة"></section>
+
+    <section class="videos" id="videos" hidden aria-labelledby="vidhead">
+      <div class="sechead"><h2 id="vidhead">فيديوهات</h2></div>
+      <div class="vidgrid" id="vidgrid"></div>
+    </section>
+
+    <section class="planbar" id="planbar" aria-label="خطتك">
+      <div class="ptop"><span class="pstage">المرحلة ١ من ٢٠</span><span class="pday">اليوم ١</span><button class="editplan" id="editplan" type="button">تعديل</button></div>
+      <div class="pbar"><i></i></div>
+    </section>
 
     <details class="demo" hidden>
       <summary>إعدادات المعاينة</summary>
@@ -125,7 +133,7 @@
   <div class="view" id="viewAsk" hidden>
     <section class="card buddysec" id="buddysec">
       <h2>اسألي بادي</h2>
-      <div class="stageqs" id="stageqs" aria-label="أسئلة سريعة"></div>
+      <div class="stageqs" id="stageqs" aria-label="أسئلة سريعة" hidden></div>
       <div id="buddy"></div>
     </section>
   </div>
@@ -171,6 +179,8 @@
 <script src="assets/char.js?v=6"></script>
 <script src="assets/home.js?v=6"></script>
 <script src="assets/start.js?v=6"></script>
+<script src="assets/videos.js?v=1" defer></script>
+<script src="assets/visit.js?v=1" defer></script>
 <script src="assets/nav.js?v=6"></script>
 <script src="assets/auth-ui.js?v=6"></script>
 <script src="assets/pwa.js?v=6"></script>
