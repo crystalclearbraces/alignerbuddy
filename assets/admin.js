@@ -1,5 +1,5 @@
 /* لوحة العيادة — نسخة المعاينة.
-   نفس التطبيق ونفس الجهاز: المريضات هنا بيانات تجريبية على الجهاز بس،
+   نفس التطبيق ونفس الجهاز: المرضى هنا بيانات تجريبية على الجهاز بس،
    والإشعارات مش بتتبعت لحد — بتتسجل عشان تشوفي الشكل والكلام.
    والمكتبة هنا هي نفس مكتبة بادي بالحرف، مقروءة من ملفاتها، مش نسخة تانية. */
 import { mountAskBuddy } from './ask-buddy-ui.js';
@@ -78,7 +78,7 @@ function build() {
   v.appendChild(el('p', 'adm-prev', 'دور العيادة هنا على الجهاز بس: دي معاينة، مفيش مصادقة حقيقية لسه. الصلاحية الحقيقية هتتقرر من السيرفر وقت إنشاء الحساب، بمطابقة الرقم مع قائمة موظفي العيادة.'));
 
   const tabs = el('div', 'adm-tabs');
-  [['list', 'المرضيات'], ['content', 'المحتوى'], ['buddy', 'بادي']].forEach(([k, label]) => {
+  [['list', 'المرضى'], ['content', 'المحتوى'], ['buddy', 'بادي']].forEach(([k, label]) => {
     const on = (k === 'list' && (view === 'list' || view === 'patient'))
       || (k === 'content' && (view === 'content' || view === 'stages' || view === 'chars' || view === 'library'))
       || (k === 'buddy' && view === 'buddy');
@@ -117,7 +117,7 @@ function navRow(title, sub, go) {
 }
 
 function renderHome(body) {
-  body.appendChild(el('h2', 'adm-h', 'المريضات'));
+  body.appendChild(el('h2', 'adm-h', 'المرضى'));
   body.appendChild(el('p', 'adm-sub', 'دوسي على أي مريضة تشوفي مرحلتها وخطتها والإشعارات اللي وصلتها.'));
   const list = el('div', 'plist');
   state.patients.forEach(p => {
@@ -230,7 +230,7 @@ function renderPatient(body, id) {
   send.appendChild(go);
   body.appendChild(send);
 
-  const back2 = el('button', 'adm-send', 'رجوع لقايمة المريضات');
+  const back2 = el('button', 'adm-send', 'رجوع لقايمة المرضى');
   back2.type = 'button';
   back2.style.background = '#fff';
   back2.style.color = 'var(--blue)';
