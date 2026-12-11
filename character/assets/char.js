@@ -228,7 +228,8 @@
     var line = st.complete ? LINE.done : (fade > 0.05 ? LINE.late : (st.daysLeft <= 2 ? LINE.soon : LINE.ok));
     $("#say").textContent = line;
 
-    $("#f-aligner").textContent = ar(st.stage) + " / " + ar(stages());
+    $("#f-aligner").textContent = "Aligner " + st.stage;
+    $("#f-alignercap").textContent = "من " + stages();
 
     var mood = $("#mood");
     if (st.complete) { mood.textContent = "بادي كبر — التخرج"; mood.className = "mood ok"; }
@@ -240,7 +241,7 @@
     $("#hint").textContent = st.complete ? "الخطة خلصت."
       : noNew ? "لسه مفيش الاينر الجديد."
       : "الاينر الجديد مستنيكي — دوسي لما تلبسيه.";
-    $("#f-expect").textContent = ar(st.expected) + " / " + ar(stages());
+    var fe = $("#f-expect"); if (fe) fe.textContent = String(st.expected);
     $("#today").value = String(S.today);
     $("#daynow").textContent = "اليوم " + ar(S.today) + " من " + ar(S.totalDays);
     $("#grad").hidden = !st.complete;

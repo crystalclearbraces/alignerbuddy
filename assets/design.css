@@ -372,7 +372,7 @@ header.top .logo{display:none}
 
 /* ---- التزامك: شريط واحد هادي تحت الشخصية ---- */
 .factsbar{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  display:grid;grid-template-columns:1.35fr 1fr;gap:10px;
   margin:14px 18px 0;
 }
 .factsbar .fact{
@@ -384,7 +384,18 @@ header.top .logo{display:none}
   box-shadow:0 6px 18px rgba(18,52,77,.05);
 }
 .factsbar .fact b{font-size:16px;color:var(--blue);line-height:1.4}
+.factsbar .fact.wide b{font-size:19px;letter-spacing:.2px}
 .factsbar .fact span{font-size:11px;color:var(--mut);line-height:1.5;margin-top:2px}
+
+.obpin{
+  margin:12px auto 0;padding:8px 16px;border-radius:14px;
+  background:var(--blue-l,#eaf4fb);color:var(--blue,#1c6fa8);
+  font-weight:800;font-size:15px;text-align:center;width:max-content;max-width:100%;
+}
+.obcount{
+  margin:8px auto 0;color:var(--blue,#1c6fa8);font-size:15px;text-align:center;
+  font-weight:800;
+}
 
 /* ---- روح التراكر: حركة خفيفة وأشكال ---- */
 @keyframes ccRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

@@ -5,6 +5,8 @@
   "use strict";
 
   var KEY = "cc_plan_v1";
+  /* الإعداد الوحيد للزرارين: غيّري الرقمين هنا وبس، والزرارين بيتعملوا منهم */
+  var MONTHS_PAIR = [6, 12];
   var AR = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
   function num(n) { return String(n); }
   function digits(s) {
@@ -39,11 +41,30 @@
     return on ? Number(on.getAttribute("data-m")) : 0;
   }
 
+  function pin(m) {
+    var p1 = document.getElementById("obpin");
+    var p2 = document.getElementById("obcount");
+    if (p1) { p1.hidden = !m; if (m) p1.textContent = num(m) + " شهور"; }
+    if (p2) { p2.hidden = !m; if (m) p2.textContent = "Aligner 1 من " + num(stagesFor(m)); }
+  }
+
+  function renderPair() {
+    box.innerHTML = "";
+    MONTHS_PAIR.forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-m", String(m));
+      b.textContent = num(m) + (m <= 10 ? " شهور" : " شهر");
+      box.appendChild(b);
+    });
+  }
+
   function refresh() {
     var m = currentMonths();
-    if (!m) { say(""); return; }
-    if (m < 1 || m > 48) { say("الطول لازم يكون بين شهر و48 شهر.", true); return; }
-    say(num(m) + " شهر · " + num(stagesFor(m)) + " مرحلة، والمرحلة بتتغير كل 10 أيام.");
+    if (!m) { pin(0); say(""); return; }
+    if (m < 1 || m > 48) { pin(0); say("الطول لازم يكون بين شهر و48 شهر.", true); return; }
+    pin(m);
+    say("الـ Aligner بيتغيّر كل 10 أيام.");
   }
 
   function pick(months) {
@@ -60,6 +81,7 @@
 
   function open(edit) {
     editing = !!edit;
+    renderPair();
     var s = stored();
     ob.hidden = false;
     document.body.style.overflow = "hidden";

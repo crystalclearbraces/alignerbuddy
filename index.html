@@ -10,11 +10,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/cc-icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/cc-icon-32.png">
 <link rel="preload" href="assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/char.css?v=7">
-<link rel="stylesheet" href="assets/home.css?v=7">
-<link rel="stylesheet" href="assets/ask-buddy.css?v=8">
-<link rel="stylesheet" href="assets/admin.css?v=6">
-<link rel="stylesheet" href="assets/design.css?v=12">
+<link rel="stylesheet" href="assets/char.css?v=8">
+<link rel="stylesheet" href="assets/home.css?v=8">
+<link rel="stylesheet" href="assets/ask-buddy.css?v=9">
+<link rel="stylesheet" href="assets/admin.css?v=7">
+<link rel="stylesheet" href="assets/design.css?v=14">
 </head>
 <body>
 
@@ -32,12 +32,9 @@
     <div class="obrand">AlignerBuddy</div>
     <h1 class="obh" id="obh">العلاج هياخد قد إيه؟</h1>
     <p class="obp" id="obp">اختاري أقرب حاجة، أو اكتبيها.</p>
-    <div class="obopts" id="obopts">
-      <button type="button" data-m="6">6 شهور</button>
-      <button type="button" data-m="12">12 شهر</button>
-      <button type="button" data-m="18">18 شهر</button>
-      <button type="button" data-m="24">24 شهر</button>
-    </div>
+    <div class="obopts" id="obopts"></div>
+    <div class="obpin" id="obpin" hidden></div>
+    <div class="obcount" id="obcount" hidden></div>
     <label class="obt" for="obmonths">أو اكتبي الشهور</label>
     <input class="obin" id="obmonths" type="number" inputmode="numeric" min="1" max="48" placeholder="9">
     <button class="btn obgo" id="obgo" type="button">يلا نبدأ</button>
@@ -69,8 +66,7 @@
     </section>
 
     <section class="factsbar" aria-label="التزامك">
-      <div class="fact"><b id="f-aligner">1 / 20</b><span>اللي لبسته</span></div>
-      <div class="fact"><b id="f-expect">1 / 20</b><span>المفروض</span></div>
+      <div class="fact wide"><b id="f-aligner">Aligner 1</b><span id="f-alignercap">من 21</span></div>
       <div class="fact"><b id="f-late">تمام</b><span id="f-latecap">مفيش تأخير</span></div>
     </section>
     <div class="mood" id="mood"></div>
@@ -167,25 +163,25 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="adminview" hidden></div>
 
-<script src="assets/store.js?v=9"></script>
-<script src="assets/stages.js?v=9"></script>
+<script src="assets/store.js?v=10"></script>
+<script src="assets/stages.js?v=10"></script>
 <script src="assets/cases/spacing.js?v=8"></script>
 <script src="assets/cases/crowding.js?v=8"></script>
 <script src="assets/cases/openbite.js?v=8"></script>
 <script src="assets/cases/protrusion.js?v=8"></script>
 <script src="assets/cases/crossbite.js?v=8"></script>
-<script src="assets/tooth.js?v=9"></script>
-<script src="assets/face.js?v=9"></script>
-<script src="assets/char.js?v=9"></script>
-<script src="assets/home.js?v=8"></script>
-<script src="assets/start.js?v=8"></script>
-<script src="assets/videos.js?v=3" defer></script>
-<script src="assets/visit.js?v=3" defer></script>
-<script src="assets/nav.js?v=8"></script>
-<script src="assets/auth-ui.js?v=11"></script>
-<script src="assets/pwa.js?v=9"></script>
-<script src="assets/boot-guard.js?v=3" defer></script>
-<script type="module" src="assets/buddy-mount.js?v=9"></script>
+<script src="assets/tooth.js?v=10"></script>
+<script src="assets/face.js?v=10"></script>
+<script src="assets/char.js?v=10"></script>
+<script src="assets/home.js?v=9"></script>
+<script src="assets/start.js?v=9"></script>
+<script src="assets/videos.js?v=4" defer></script>
+<script src="assets/visit.js?v=4" defer></script>
+<script src="assets/nav.js?v=9"></script>
+<script src="assets/auth-ui.js?v=12"></script>
+<script src="assets/pwa.js?v=10"></script>
+<script src="assets/boot-guard.js?v=4" defer></script>
+<script type="module" src="assets/buddy-mount.js?v=10"></script>
 <script type="module" src="assets/admin.js"></script>
 </body>
 </html>
