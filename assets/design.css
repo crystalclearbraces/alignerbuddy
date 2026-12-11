@@ -535,9 +535,11 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .scc.wear.haspose{padding-bottom:118px}
 .scc.wear .pose{width:104px;height:100px;inset-inline-end:10px;bottom:6px}
 
-/* زر إعدادات الخطة في الهيرو */
-.planset{position:absolute;inset-inline-start:10px;top:10px;display:inline-flex;align-items:center;gap:5px;
-  background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font:inherit;
-  font-size:10.5px;font-weight:800;color:var(--blue);cursor:pointer;z-index:3}
+/* زر «Choose your Buddy» في الهيرو: سطر لوحده فوق بادج الألينر، جوّه حشوة الكارت */
+.planset{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;
+  font-size:13.5px;font-weight:800;line-height:1;color:var(--blue);cursor:pointer;z-index:3;
+  margin:0 0 12px;box-shadow:0 3px 10px rgba(28,111,168,.12);letter-spacing:.1px}
+.planset svg{flex:0 0 auto}
 .planset:active{transform:translateY(1px)}
 .bodycard{position:relative}
