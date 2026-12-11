@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AlignerBuddy · كريستال كلير</title>
 <meta name="theme-color" content="#eaf3fb">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.ytimg.com; connect-src 'self' https://alignerbuddy-bot.apathtojannah.workers.dev; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.ytimg.com; connect-src 'self' https://alignerbuddy-bot.apathtojannah.workers.dev; font-src 'self'; style-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/cc-icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/cc-icon-32.png">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/home.css?v=17">
 <link rel="stylesheet" href="assets/ask-buddy.css?v=18">
 <link rel="stylesheet" href="assets/admin.css?v=16">
-<link rel="stylesheet" href="assets/design.css?v=27">
+<link rel="stylesheet" href="assets/design.css?v=28">
 </head>
 <body>
 
@@ -94,6 +94,16 @@
       <div class="vidgrid" id="vidgrid"></div>
     </section>
 
+    <div class="vwrap" id="vwrap" hidden>
+      <div class="vback" id="vback"></div>
+      <div class="vbox" role="dialog" aria-modal="true" aria-label="فيديو">
+        <button class="vclose" id="vclose" type="button" aria-label="اقفلي الفيديو">✕</button>
+        <div class="vstage" id="vstage"></div>
+        <p class="vcap" id="vcap"></p>
+        <a class="vyt" id="vyt" href="https://www.youtube.com/" target="_blank" rel="noopener">افتحيه على يوتيوب ↗</a>
+      </div>
+    </div>
+
     <section class="planbar" id="planbar" aria-label="خطتك">
       <div class="ptop"><span class="pday">اليوم 1</span></div>
       <div class="pbar"><i></i></div>
@@ -170,7 +180,7 @@
 <script src="assets/home.js?v=19"></script>
 <script src="assets/planedit.js?v=3"></script>
 <script src="assets/start.js?v=18"></script>
-<script src="assets/videos.js?v=13" defer></script>
+<script src="assets/videos.js?v=14" defer></script>
 <script src="assets/visit.js?v=13" defer></script>
 <script src="assets/nav.js?v=19"></script>
 <script src="assets/auth-ui.js?v=21"></script>

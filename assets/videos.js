@@ -1,4 +1,4 @@
-/* فيديوهات العيادة — بتتقرا من فيد الوركر، ولو مش موجود القسم بيختفي بهدوء. */
+/* فيديوهات العيادة — بتتقرا من فيد الوركر، وبتتفرج جوه بادي نفسه. */
 (function () {
   'use strict';
   var FEED = 'https://alignerbuddy-bot.apathtojannah.workers.dev/feed.json?limit=8';
@@ -9,17 +9,62 @@
   var grid = document.getElementById('vidgrid');
   var head = document.getElementById('vidhead');
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
   function dur(iso) {
     var m = /PT(?:(\d+)M)?(?:(\d+)S)?/.exec(iso || '');
     if (!m) return '';
     var mm = m[1] ? +m[1] : 0, ss = m[2] ? +m[2] : 0;
     if (!mm && !ss) return '';
     return mm + ':' + (ss < 10 ? '0' + ss : ss);
+  }
+
+  /* الآي دي بتاع يوتيوب: من الفيد، أو من اللينك لو الفيد مش حاططه. */
+  function ytId(v) {
+    if (v && v.id) return String(v.id);
+    var m = /(?:v=|youtu\.be\/|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{6,})/.exec(String((v && v.url) || ''));
+    return m ? m[1] : '';
+  }
+
+  /* ---------- المشغّل: الفيديو بيتفرج عليه جوه التطبيق ---------- */
+  var wrap = document.getElementById('vwrap');
+  var stage = document.getElementById('vstage');
+  var cap = document.getElementById('vcap');
+  var yt = document.getElementById('vyt');
+  var closeBtn = document.getElementById('vclose');
+
+  function closePlayer() {
+    if (!wrap || wrap.hidden) return;
+    wrap.hidden = true;
+    if (stage) stage.textContent = '';
+    document.body.style.overflow = '';
+  }
+
+  function openPlayer(id, title) {
+    var url = 'https://www.youtube.com/watch?v=' + id;
+    if (!wrap || !stage) { window.open(url, '_blank', 'noopener'); return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1&rel=0&modestbranding=1&autoplay=1';
+    f.title = title || 'فيديو';
+    f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('frameborder', '0');
+    stage.textContent = '';
+    stage.appendChild(f);
+    if (cap) cap.textContent = title || '';
+    if (yt) yt.href = url;
+    wrap.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (closeBtn && closeBtn.focus) { try { closeBtn.focus(); } catch (e) {} }
+  }
+
+  if (wrap) {
+    wrap.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t === wrap || (t && t.id === 'vback')) closePlayer();
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closePlayer);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Esc') closePlayer();
+    });
   }
 
   fetch(FEED, { credentials: 'omit', mode: 'cors' })
@@ -35,13 +80,12 @@
       if (head) head.textContent = (d.series && String(d.series).trim()) ? d.series : 'فيديوهات';
       grid.textContent = '';
       vids.slice(0, 8).forEach(function (v) {
-        if (!v || !v.url) return;
-        var a = document.createElement('a');
-        a.className = 'vcard';
-        a.href = v.url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.setAttribute('aria-label', (v.title || 'فيديو') + (v.short ? ' — ' + v.short : ''));
+        var id = ytId(v);
+        if (!v || !id) return;
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'vcard';
+        card.setAttribute('aria-label', 'اتفرجي على: ' + (v.title || 'فيديو'));
         var th = document.createElement('span');
         th.className = 'vthumb';
         if (v.thumbnail) {
@@ -63,12 +107,13 @@
           t.textContent = dd;
           th.appendChild(t);
         }
-        a.appendChild(th);
+        card.appendChild(th);
         var ti = document.createElement('span');
         ti.className = 'vtitle';
         ti.textContent = v.title || '';
-        a.appendChild(ti);
-        grid.appendChild(a);
+        card.appendChild(ti);
+        card.addEventListener('click', function () { openPlayer(id, v.title); });
+        grid.appendChild(card);
       });
       box.hidden = false;
     })
