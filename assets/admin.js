@@ -2,7 +2,7 @@
    نفس التطبيق ونفس الجهاز: المرضى هنا بيانات تجريبية على الجهاز بس،
    والإشعارات مش بتتبعت لحد — بتتسجل عشان تشوفي الشكل والكلام.
    والمكتبة هنا هي نفس مكتبة بادي بالحرف، مقروءة من ملفاتها، مش نسخة تانية. */
-import { mountAskBuddy } from './ask-buddy-ui.js';
+import { mountAskBuddy } from './ask-buddy-ui.js?v=9';
 import { TOPICS } from './ask-buddy-engine.js';
 import { refsFor } from './ask-buddy-refs.js';
 
@@ -154,7 +154,7 @@ function renderContent(body) {
   const nav = el('div', 'plist');
   nav.appendChild(navRow('كل المراحل — 5 حالات', '54 مرحلة لكل حالة، مفتوحة كلها، والأربع سطور كاملة', 'stages'));
   nav.appendChild(navRow('الشخصيات الخمسة', 'كل شكل جنب بعضه، وبمراحل من الأول للآخر', 'chars'));
-  nav.appendChild(navRow('مكتبة بادي', '44 موضوع · نص الرد · المصدر اللي اتبنى عليه', 'library'));
+  nav.appendChild(navRow('مكتبة بادي', TOPICS.length + ' موضوع · نص الرد · المصدر اللي اتبنى عليه', 'library'));
   body.appendChild(nav);
 }
 

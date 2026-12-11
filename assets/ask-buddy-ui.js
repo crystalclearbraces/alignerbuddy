@@ -60,7 +60,7 @@ export function mountAskBuddy(root, options) {
     }
 
     const hello = el('div', 'buddy-hello');
-    hello.appendChild(el('p', null, 'أهلاً' + (patient.name ? ' ' + patient.name : '') + ' 👋 أنا بادي. أنا مش دكتور، أنا بشرح وأسأل. اسأليني أي حاجة عن الاينر.'));
+    hello.appendChild(el('p', null, 'أهلاً' + (patient.name ? ' ' + patient.name : '') + '، أنا بادي. أنا مش دكتور، أنا بشرح وأسأل. اسأليني أي حاجة عن الاينر.'));
     chat.appendChild(hello);
 
     // لو المريضة سألت عن حاجة قبل يومين، بادي يفتح الكلام بسؤال عنها
