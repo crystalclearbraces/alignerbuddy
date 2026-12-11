@@ -50,14 +50,21 @@
     return c;
   }
 
-  /* بيبعت الكود. محليًا بنعرضه في الشاشة (معاينة). مع Supabase بيتبعت SMS أو إيميل. */
-  function startCode(method, identifier) {
-    var id = method === "email" ? normEmail(identifier) : normPhone(identifier);
-    if (method === "email" && !validEmail(id)) return { ok: false, error: "الإيميل مش مظبوط." };
-    if (method === "phone" && !validPhone(id)) return { ok: false, error: "الرقم مش مظبوط." };
+  /* التسجيل: الاسم والموبايل والإيميل مع بعض، والكود بيروح على الإيميل. */
+  function startCode(input) {
+    var name = String((input && input.name) || "").trim();
+    var phone = normPhone((input && input.phone) || "");
+    var email = normEmail((input && input.email) || "");
+    if (name.length < 2) return { ok: false, error: "اكتبي اسمك الأول." };
+    if (!validPhone(phone)) return { ok: false, error: "رقم الموبايل مش مظبوط." };
+    if (!validEmail(email)) return { ok: false, error: "الإيميل مش مظبوط." };
     var code = makeCode();
-    write(K.otp, { code: code, method: method, identifier: id, at: Date.now(), expiresAt: Date.now() + 10 * 60 * 1000 });
-    return { ok: true, identifier: id, method: method, previewCode: code };
+    write(K.otp, {
+      code: code, method: "email", identifier: email,
+      name: name, phone: phone, email: email,
+      at: Date.now(), expiresAt: Date.now() + 10 * 60 * 1000
+    });
+    return { ok: true, identifier: email, method: "email", name: name, phone: phone, email: email, previewCode: code };
   }
 
   function verifyCode(code) {
@@ -67,12 +74,13 @@
     var typed = String(code || "").replace(/[٠-٩]/g, function (c) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); }).replace(/[^0-9]/g, "");
     if (typed !== o.code) return { ok: false, error: "الكود غلط. جرّبي تاني." };
     var account = {
-      id: "p_" + o.identifier,
-      method: o.method,
-      identifier: o.identifier,
-      phone: o.method === "phone" ? o.identifier : "",
-      email: o.method === "email" ? o.identifier : "",
-      role: CLINIC.indexOf(o.identifier) >= 0 ? "clinic" : "patient",
+      id: "p_" + (o.email || o.identifier),
+      method: o.method || "email",
+      identifier: o.email || o.identifier,
+      name: o.name || "",
+      phone: o.phone || (o.method === "phone" ? o.identifier : ""),
+      email: o.email || (o.method === "email" ? o.identifier : ""),
+      role: CLINIC.indexOf(o.phone || o.identifier) >= 0 ? "clinic" : "patient",
       verifiedAt: new Date().toISOString()
     };
     write(K.auth, account);

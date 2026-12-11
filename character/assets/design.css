@@ -499,3 +499,10 @@ header.top .logo{display:none}
 }
 .arow .acc[hidden]{display:none}
 .arow .ain{flex:1 1 auto}
+
+/* الشات: مساحة حقيقية للكلام، والشرائح ما تاخدش الشاشة */
+#viewAsk .buddy-chips{max-height:92px;overflow-y:auto}
+#viewAsk .buddy-chat{min-height:min(46vh,360px)}
+@media (max-height:700px){ #viewAsk .buddy-chips{max-height:64px} }
+/* شيت الموضوع: ياخد الشاشة كلها ويبقى هو اللي بيتزحلق */
+.buddy-sheet{max-height:92dvh;padding-bottom:34px}

@@ -42,16 +42,16 @@
     '<div class="acard">' +
       '<button class="ax" type="button" aria-label="إغلاق">×</button>' +
       '<h2 id="atitle">دخول بحسابك</h2>' +
-      '<p class="anote" id="anote">من غير باسورد. بنبعتلك كود على الموبايل أو الإيميل.</p>' +
-      '<div class="atabs" role="tablist">' +
-        '<button class="atab on" type="button" data-m="phone">رقم الموبايل</button>' +
-        '<button class="atab" type="button" data-m="email">الإيميل</button>' +
-      '</div>' +
+      '<p class="anote" id="anote">من غير باسورد. اكتبي اسمك ورقمك وإيميلك، والكود هيجيلك على الإيميل.</p>' +
       '<div class="astep" id="astep1">' +
+        '<label class="albl" for="aname">الاسم</label>' +
+        '<input class="ain" id="aname" type="text" autocomplete="name" placeholder="اسمك">' +
         '<label class="albl" for="aid">رقم الموبايل (بكود الدولة ٢٠)</label>' +
         '<div class="arow"><span class="acc" id="acc">+20</span>' +
         '<input class="ain" id="aid" type="tel" inputmode="tel" autocomplete="tel" placeholder="٠١٠xxxxxxxx"></div>' +
-        '<button class="btn ago" id="asend" type="button">ابعتيلي الكود</button>' +
+        '<label class="albl" for="amail">الإيميل (الكود بيتبعت عليه)</label>' +
+        '<input class="ain" id="amail" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com">' +
+        '<button class="btn ago" id="asend" type="button">ابعتيلي الكود على الإيميل</button>' +
       '</div>' +
       '<div class="astep" id="astep2" hidden>' +
         '<label class="albl" for="acode">الكود (٦ أرقام)</label>' +
@@ -64,34 +64,16 @@
   document.body.appendChild(sheet);
 
   var card = sheet.querySelector(".acard");
-  var tabs = sheet.querySelectorAll(".atab");
   var step1 = sheet.querySelector("#astep1");
   var step2 = sheet.querySelector("#astep2");
   var input = sheet.querySelector("#aid");
+  var nameIn = sheet.querySelector("#aname");
+  var mailIn = sheet.querySelector("#amail");
   var codeIn = sheet.querySelector("#acode");
   var msg = sheet.querySelector("#amsg");
   var method = "phone";
 
   function say(t, bad) { msg.textContent = t || ""; msg.className = "amsg" + (bad ? " bad" : ""); }
-
-  function setMethod(m) {
-    method = m;
-    tabs.forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-m") === m); });
-    input.type = m === "email" ? "email" : "tel";
-    input.inputMode = m === "email" ? "email" : "tel";
-    input.placeholder = m === "email" ? "name@email.com" : "٠١٠xxxxxxxx";
-    input.autocomplete = m === "email" ? "email" : "tel";
-    /* الخانة نفسها بتتغيّر مع التاب، والخطوة ترجع لأول خطوة */
-    var lbl = sheet.querySelector('label[for="aid"]');
-    if (lbl) lbl.textContent = m === "email" ? "الإيميل" : "رقم الموبايل (بكود الدولة ٢٠)";
-    var cc = sheet.querySelector("#acc");
-    if (cc) cc.hidden = m === "email";
-    step1.hidden = false;
-    step2.hidden = true;
-    codeIn.value = "";
-    say("");
-  }
-  tabs.forEach(function (t) { t.addEventListener("click", function () { setMethod(t.getAttribute("data-m")); }); });
 
   function open(mode) {
     sheet.hidden = false;
@@ -99,7 +81,7 @@
     step1.hidden = mode === "code";
     step2.hidden = mode !== "code";
     say("");
-    if (mode !== "code") { setTimeout(function () { input.focus(); }, 80); }
+    if (mode !== "code") { setTimeout(function () { if (nameIn) nameIn.focus(); }, 80); }
   }
   function close() { sheet.hidden = true; document.body.classList.remove("auth-open"); }
 
@@ -108,13 +90,13 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) close(); });
 
   function send() {
-    var r = S.startCode(method, input.value);
+    var r = S.startCode({ name: nameIn.value, phone: input.value, email: mailIn.value });
     if (!r.ok) { say(r.error, true); return; }
     step1.hidden = true;
     step2.hidden = false;
     codeIn.value = "";
     setTimeout(function () { codeIn.focus(); }, 80);
-    say("كود المعاينة: " + ar(r.previewCode) + " (تجريبي، مش بيتبعت SMS لسه)", false);
+    say("كود المعاينة: " + ar(r.previewCode) + " (تجريبي، لسه مش بيتبعت إيميل حقيقي)", false);
   }
   sheet.querySelector("#asend").addEventListener("click", send);
   sheet.querySelector("#aresend").addEventListener("click", send);
