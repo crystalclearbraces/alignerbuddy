@@ -12,8 +12,8 @@ body.askpage{
 
 /* ---- الهيدر ---- */
 .asktop{
-  flex:0 0 auto;display:flex;align-items:center;gap:10px;
-  padding:calc(9px + env(safe-area-inset-top)) 14px 9px;
+  flex:0 0 auto;display:flex;align-items:center;gap:12px;
+  padding:calc(13px + env(safe-area-inset-top)) 14px 13px;
   background:#fff;border-bottom:1px solid #e6eefb;
 }
 .askback{
@@ -22,9 +22,9 @@ body.askpage{
   background:#f2f8fe;border:1px solid #dbeaf7;border-radius:999px;padding:6px 10px;
 }
 .askback svg{flex:0 0 auto}
-.askbrand{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25}
-.askname{font-size:16px;font-weight:800;color:#12344d}
-.asksub{font-size:11px;font-weight:700;color:#6b7c8f}
+.askbrand{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+.askname{font-size:17px;font-weight:800;color:#12344d;line-height:1.5}
+.asksub{font-size:11.5px;font-weight:700;color:#7b8c9e;line-height:1.45;letter-spacing:.1px}
 /* الكيبورد مفتوح: نسيب المساحة للمحادثة بدل الشرائط */
 body.kbd #buddy .buddy-chips,
 body.kbd #buddy .buddy-demo,
@@ -35,7 +35,7 @@ body.kbd .askmain{padding-top:6px}
 .askmain{
   flex:1 1 auto;min-height:0;display:flex;
   width:100%;max-width:760px;margin:0 auto;box-sizing:border-box;
-  padding:10px 12px calc(8px + env(safe-area-inset-bottom));
+  padding:14px 12px calc(10px + env(safe-area-inset-bottom));
 }
 .askchips{display:none}
 
