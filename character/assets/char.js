@@ -222,7 +222,8 @@
     ring.style.opacity = String((0.35 + 0.45 * (st.stage / stages())) * (1 - fade));
     ring.style.transform = "scale(" + (0.92 + 0.08 * (st.stage / stages())).toFixed(3) + ")";
 
-    $("#stagenum").textContent = st.complete ? "المرحلة " + ar(stages()) + " من " + ar(stages()) : "المرحلة " + ar(st.stage) + " من " + ar(stages());
+    /* البادج بيقول Aligner — نفس الرقم بكلمة واحدة. السلم وكروت المراحل تفضل «المرحلة». */
+    $("#stagenum").textContent = st.complete ? "Aligner " + ar(stages()) + " من " + ar(stages()) : "Aligner " + ar(st.stage) + " من " + ar(stages());
     var _st = $("#stagetag"); if (_st) _st.textContent = $("#stagenum").textContent;
 
     var line = st.complete ? LINE.done : (fade > 0.05 ? LINE.late : (st.daysLeft <= 2 ? LINE.soon : LINE.ok));

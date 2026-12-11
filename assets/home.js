@@ -217,25 +217,17 @@
     });
     box.appendChild(wear);
 
-    /* فيديو — العيادة هي اللي بتبعت فيديوهات المراحل */
-    var vid = el("button", "scc vid");
-    vid.type = "button";
-    vid.appendChild(el("span", "eb", "فيديو"));
-    vid.appendChild(el("span", "play", "▶"));
+    /* فيديو — الكارت بيظهر بس لما يبقى فيه فيديو حقيقي. مفيش «قريب». */
     if (VIDEOS[S.stage]) {
+      var vid = el("button", "scc vid");
+      vid.type = "button";
+      vid.appendChild(el("span", "eb", "فيديو"));
+      vid.appendChild(el("span", "play", "▶"));
       vid.appendChild(el("span", "l1", "فيديو المرحلة " + num(S.stage)));
       vid.appendChild(el("span", "l2", "دقيقة واحدة."));
       vid.addEventListener("click", function () { window.open(VIDEOS[S.stage], "_blank", "noopener"); });
-    } else {
-      vid.appendChild(el("span", "l1", S.complete ? "شوفي الفرق" : "فيديو المرحلة قريب"));
-      vid.appendChild(el("span", "l2", S.complete ? "فيديو قبل وبعد." : "بادي بيشرحها في دقيقة لحد ما توصل."));
-      vid.addEventListener("click", function () {
-        if (S.complete) { window.open(AFTER, "_blank", "noopener"); return; }
-        toast("فيديوهات المراحل هتيجي من العيادة. بادي بيشرحها دلوقتي.");
-        openSheet(S.stage);
-      });
+      box.appendChild(vid);
     }
-    box.appendChild(vid);
   }
 
   /* ---------- the ladder: past readable, now open, ahead blurred and locked ---------- */
