@@ -1,0 +1,259 @@
+/* طبقة التصميم — لوحة ألوان واحدة، مسافات أوسع، وكلام أقل.
+   أزرق واحد أساسي، لمعة لافندر، ولمسة برتقالي دافية. */
+
+:root{
+  /* الأساسي */
+  --blue:#1c6fa8;
+  --blue-d:#14507a;
+  --blue-l:#e7f2fa;
+  /* الدافي */
+  --lav:#f2ecfd;
+  --lav-d:#ded2f7;
+  --orange:#e5834a;
+  --orange-d:#b4562a;
+  --orange-l:#fff2e8;
+  /* الحيادي */
+  --ink:#22323d;
+  --navy:#12344d;
+  --mut:#66788a;
+  --line:#e2ecf4;
+  --white:#fff;
+  /* توافق مع الأسماء القديمة — كلها ترجع لنفس المجموعة */
+  --sky:var(--line);
+  --blue-m:var(--blue);
+  --bg1:var(--lav);
+  --bg2:var(--blue-l);
+}
+
+html,body{background:#fff}
+body{
+  font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.95;
+  letter-spacing:0;
+  background:linear-gradient(180deg,#fbfdff 0%,var(--blue-l) 34%,#fbf9ff 100%);
+  background-attachment:fixed;
+  padding-bottom:96px;
+}
+
+/* ---- عناوين ---- */
+h1,h2{color:var(--navy);font-weight:800;letter-spacing:0;line-height:1.6}
+h1{font-size:26px}
+h2{font-size:18px}
+.sechead h2{font-size:17px}
+.sechead h2::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--orange);margin-inline-start:8px;vertical-align:middle}
+.sechead{margin:22px 4px 8px;gap:8px}
+.tiny,.hint,.note,.adm-sub{font-size:13px;line-height:1.95;color:var(--mut);font-weight:700}
+
+/* ---- الهيدر ---- */
+header.top{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.appname{font-size:15px;font-weight:800;color:var(--navy)}
+.trial{background:var(--lav);border-color:var(--lav-d);color:#5b4a86;font-size:10.5px}
+.adminbtn{background:var(--white);color:var(--blue);border:1.5px solid var(--blue-l);
+  box-shadow:none;font-weight:800}
+.adminbtn:active{background:var(--blue-l)}
+.who{display:none}
+
+/* ---- شريط الخطة ---- */
+.planbar{
+  margin:14px 14px 0;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:12px 16px 12px;
+  box-shadow:0 10px 28px rgba(18,52,77,.07);
+}
+.planbar .pstage{font-size:16px;font-weight:800;color:var(--blue)}
+.planbar .pday{font-size:12px;font-weight:800;color:var(--mut)}
+.editplan{font-size:11.5px;font-weight:800;color:var(--blue);background:var(--blue-l);border:0;border-radius:999px;padding:5px 12px}
+.pbar{height:8px;background:var(--blue-l);margin-top:10px}
+.pbar i{background:var(--blue)}
+
+/* ---- السطر اللي فوق ---- */
+.nowcard{
+  margin:12px 14px 0;
+  background:linear-gradient(150deg,var(--white) 0%,var(--lav) 100%);
+  border:1.5px solid var(--lav-d);
+  border-radius:22px;
+  padding:14px 16px 13px;
+  box-shadow:0 12px 30px rgba(28,111,168,.12);
+  position:relative;
+}
+.nowcard::after{content:"";position:absolute;inset-inline-start:16px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.nowstage{display:none}
+.nowdo{margin-top:0;font-size:18px;font-weight:800;color:var(--navy);line-height:1.7}
+.nowhint{margin-top:10px;font-size:12.5px;font-weight:800;color:var(--orange-d)}
+
+/* ---- الكروت ---- */
+.card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:18px 18px 16px;
+  margin:14px;
+  box-shadow:0 10px 26px rgba(18,52,77,.06);
+}
+.card p{margin:6px 0}
+.bodycard .bubble{padding:10px 14px}
+.bodycard .bubble p{font-size:15px;line-height:1.8;color:var(--navy);margin:0}
+.bodycard .stagenum{display:none}
+.stagewrap{min-height:196px!important}
+.stagewrap svg,.stagewrap canvas{max-height:196px}
+.facts{gap:8px;margin-top:10px}
+.fact{background:var(--blue-l);border-radius:14px;padding:8px 6px}
+.fact b{font-size:15px;color:var(--blue)}
+.fact span{font-size:11px;color:var(--mut);line-height:1.6;margin-top:2px}
+.mood{font-size:12.5px;margin-top:8px}
+.hint{margin:12px 2px 4px}
+#confirm{margin-top:10px}
+.btn{
+  font-size:15.5px;font-weight:800;border-radius:18px;padding:15px 18px;
+  background:var(--blue);box-shadow:0 10px 24px rgba(28,111,168,.26);
+}
+.btn.alt{background:var(--white);color:var(--blue);border:1.5px solid var(--blue);box-shadow:none}
+
+/* ---- كروت النهاردة ---- */
+.stack{gap:12px;margin-top:10px}
+.scc{
+  background:var(--white);border:1px solid var(--line);border-radius:22px;
+  padding:16px 15px 14px;min-height:132px;gap:8px;
+  box-shadow:0 8px 22px rgba(18,52,77,.06);
+}
+.scc .eb{font-size:10.5px;font-weight:800;color:var(--blue);gap:6px}
+.scc .eb::before{width:6px;height:6px;background:var(--orange)}
+.scc .l1{font-size:13.5px;font-weight:800;line-height:1.7;color:var(--navy);-webkit-line-clamp:3}
+.scc .l2{font-size:12px;font-weight:700;line-height:1.8;color:var(--mut);-webkit-line-clamp:3}
+.scc .go{font-size:12px;font-weight:800;color:var(--blue);margin-top:10px}
+.scc.tip{background:linear-gradient(160deg,var(--white),var(--lav))}
+.scc.wear{background:linear-gradient(160deg,var(--white),var(--blue-l))}
+.scc.vid{background:linear-gradient(160deg,var(--white),var(--orange-l))}
+.scc.vid .eb::before{background:var(--orange)}
+.scc .play{background:var(--orange-l);color:var(--orange)}
+.scc .tick{color:var(--blue)}
+
+/* ---- السلم ---- */
+.ladder{gap:10px;margin-top:10px}
+.lrow{
+  background:var(--white);border:1px solid var(--line);border-radius:22px;
+  padding:14px 14px;gap:12px;box-shadow:0 8px 20px rgba(18,52,77,.05);
+}
+.lrow .thumb{width:56px;height:56px;box-shadow:inset 0 0 0 2px var(--blue-l);
+  background:radial-gradient(circle at 35% 30%,var(--white),var(--blue-l) 62%,var(--lav))}
+.lrow .n{font-size:11px;color:var(--mut);line-height:1.6}
+.lrow .tag{font-size:14.5px;line-height:1.6;color:var(--navy)}
+.lrow.now{border-color:var(--blue);box-shadow:0 12px 26px rgba(28,111,168,.16)}
+.lrow.locked{opacity:.72}
+
+/* ---- ورقة المرحلة ---- */
+.sheet{border-radius:26px 26px 0 0}
+#sheetbody .info .tx{font-size:15px;line-height:2;margin:10px 0;color:var(--ink)}
+#sheetbody .tt .tg{font-size:18px;font-weight:800}
+#sheetbody{padding:18px 18px 22px}
+#sheetbody .chk{padding:12px 0;line-height:1.8}
+
+/* ---- بادي: الشات في بوكس ثابت ---- */
+/* بادي بلوحة الألوان نفسها، مش بلوحة تانية */
+.buddy-app{--bd-lav:var(--lav);--bd-sky:var(--blue);--bd-ink:var(--navy);--bd-line:var(--line)}
+.buddy-hello,.buddy-card{color:var(--navy);line-height:1.95}
+.buddy-bubble{background:var(--blue);line-height:1.9;font-size:15px}
+.buddy-card-title{color:var(--navy);font-weight:800;line-height:1.7}
+.buddy-label{background:var(--blue-l);color:var(--blue-d)}
+.buddy-part p,.buddy-part ul,.buddy-lesson p,.buddy-fb,.buddy-doc p,.buddy-note{line-height:1.95}
+.buddy-part li{margin-bottom:8px}
+.buddy-lesson{background:var(--lav)}
+.buddy-doc{background:var(--orange-l);border-color:#f6dcc8}
+.buddy-opt{line-height:1.75;padding:13px 15px}
+.buddy-wa{background:var(--navy)}
+.buddy-chat{
+  background:linear-gradient(180deg,#fbfdff,var(--blue-l));
+  border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 #fff;
+  gap:12px;
+}
+.buddysec h2{margin-bottom:10px}
+.buddysec .stageqs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;
+  padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.buddysec .stageqs > *{flex:0 0 auto}
+footer{display:none}
+.buddy-app{margin-top:6px}
+.buddy-chat{
+  height:auto;
+  min-height:200px;
+  max-height:none;
+  flex:1 1 auto;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:4px 2px;
+  border-radius:18px;
+  background:var(--white);
+}
+.buddy-chat{padding:12px 12px 8px}
+.buddy-chat > *{margin-bottom:12px}
+.buddy-msg,.buddy-a,.buddy-q{line-height:1.95}
+.buddy-chip,.buddy-more,.buddy-opt{border-color:var(--line);line-height:1.7;padding:11px 14px}
+.buddy-chip{background:var(--blue-l);border-color:var(--blue-l);color:var(--blue-d)}
+.buddy-send{background:var(--blue)}
+.buddy-input input{border-color:var(--line);padding:13px 16px}
+.buddy-label{background:var(--lav);color:#5b4a86}
+
+/* ---- شريط التنقل ---- */
+.tabbar{
+  position:fixed;inset-inline:0;bottom:0;z-index:40;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.97);
+  border-top:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font:inherit;font-size:12.5px;font-weight:800;color:var(--mut);
+  background:var(--white);border:1.5px solid var(--line);border-radius:18px;
+  padding:9px 6px;min-height:56px;cursor:pointer;
+}
+.tab svg{width:19px;height:19px;display:block}
+.tab .ic{font-size:16px;line-height:1}
+.tab.on{background:var(--blue);border-color:var(--blue);color:var(--white);box-shadow:0 10px 22px rgba(28,111,168,.28)}
+
+/* ---- متفرقات ---- */
+.view[hidden]{display:none!important}
+#cardcv{width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:16px}
+.cardsec{margin-top:18px}
+footer{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.8;padding:18px 16px 8px}
+.onboard{background:linear-gradient(180deg,var(--blue-l),var(--lav))}
+.obcard{border-radius:26px;padding:22px 20px}
+.obh{font-size:24px;line-height:1.6}
+.obp{font-size:14px;line-height:1.9;color:var(--mut)}
+.obopts button{border-radius:16px;font-size:14px;font-weight:800;padding:12px 10px}
+.obt{font-size:12.5px;color:var(--mut);font-weight:800}
+
+/* شرايط الاقتراحات سطر واحد بيتزحلق، مش بتاكل نص الشاشة */
+.buddy-chips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;
+  padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.buddy-chips > *{flex:0 0 auto}
+.buddy-demo{display:none}
+.buddysec{margin-bottom:8px}
+
+/* شاشة بادي قد الشاشة بالظبط: الشات ياخد الفاضي، والكتابة ثابتة تحت */
+#viewAsk{height:calc(100vh - 59px - 77px);height:calc(100dvh - 59px - 77px);
+  padding:12px 0 0;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}
+#viewAsk .buddysec{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin:0 14px 8px;overflow:hidden}
+#viewAsk .buddysec h2{margin:0 0 8px;flex:0 0 auto}
+#viewAsk .stageqs{flex:0 0 auto;margin-bottom:8px}
+#viewAsk #buddy,#viewAsk .buddy-app{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;width:100%;max-width:100%}
+#viewAsk .buddy-chat{flex:1 1 auto;min-height:0;overflow-y:auto}
+#viewAsk .buddy-chips,#viewAsk .buddy-input{flex:0 0 auto}
+
+/* في شاشة بادي مفيش تمرير للصفحة خالص */
+body:has(#viewAsk:not([hidden])){padding-bottom:0;overflow:hidden}
+body:has(#viewAsk:not([hidden])) main{height:auto}
+
+/* البرتقالي للزينة بس؛ أي كلام برتقالي بدرجة أغمق تقرا */
+.scc.vid .eb,.scc .play{color:var(--orange-d)}
+
+/* زرار مش شغال مايتعرضش كأنه الزرار الأساسي */
+#confirm[disabled]{display:none}
+#hint:empty{display:none}
