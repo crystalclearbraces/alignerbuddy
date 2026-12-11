@@ -15,8 +15,12 @@
     notes: "cc_notifications_v1"
   };
 
-  /* أرقام العيادة: بتدخل لوحة العيادة، وبتشوف المريضة كمان */
-  var CLINIC = ["201099349944"];
+  /* ⚠️ معاينة بس: دي مش مصادقة ولا تسجيل دخول للعيادة.
+     الأرقام دي بتدخل لوحة العيادة في النسخة التجريبية على الجهاز، عشان تشوفي الشكل.
+     لما السيرفر يبقى موجود، الدور لازم يتقرر من السيرفر وقت إنشاء الحساب،
+     بمطابقة رقم الموبايل مع قائمة موظفي العيادة الحقيقية اللي هي بتديرها.
+     ممنوع تتحول القائمة دي لتسجيل دخول العيادة الافتراضي. */
+  var PREVIEW_CLINIC_PHONES = ["201099349944"];
 
   function normPhone(v) {
     var d = String(v || "").replace(/[٠-٩]/g, function (c) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); }).replace(/[^0-9]/g, "");
@@ -80,7 +84,7 @@
       name: o.name || "",
       phone: o.phone || (o.method === "phone" ? o.identifier : ""),
       email: o.email || (o.method === "email" ? o.identifier : ""),
-      role: CLINIC.indexOf(o.phone || o.identifier) >= 0 ? "clinic" : "patient",
+      role: PREVIEW_CLINIC_PHONES.indexOf(o.phone || o.identifier) >= 0 ? "clinic" : "patient", /* معاينة: يتغيّر لفحص سيرفر */
       verifiedAt: new Date().toISOString()
     };
     write(K.auth, account);

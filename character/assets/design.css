@@ -516,4 +516,4 @@ header.top .logo{display:none}
 #viewAsk .buddy-chat{min-height:min(46vh,360px)}
 @media (max-height:700px){ #viewAsk .buddy-chips{max-height:64px} }
 /* شيت الموضوع: ياخد الشاشة كلها ويبقى هو اللي بيتزحلق */
-.buddy-sheet{max-height:92dvh;padding-bottom:34px}
+.buddy-sheet{max-height:calc(100dvh - 96px);padding-bottom:34px}

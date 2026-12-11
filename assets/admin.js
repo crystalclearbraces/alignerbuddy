@@ -75,6 +75,8 @@ function build() {
   top.appendChild(back);
   v.appendChild(top);
 
+  v.appendChild(el('p', 'adm-prev', 'دور العيادة هنا على الجهاز بس: دي معاينة، مفيش مصادقة حقيقية لسه. الصلاحية الحقيقية هتتقرر من السيرفر وقت إنشاء الحساب، بمطابقة الرقم مع قائمة موظفي العيادة.'));
+
   const tabs = el('div', 'adm-tabs');
   [['stages', 'كل المراحل'], ['chars', 'الشخصيات'], ['library', 'المكتبة'], ['list', 'المريضات'], ['buddy', 'بادي']].forEach(([k, label]) => {
     const b = el('button', 'adm-tab' + ((view === k || (k === 'list' && view === 'patient') || (k === 'buddy' && view === 'buddy')) ? ' on' : ''), label);

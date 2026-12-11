@@ -72,3 +72,5 @@
 .adm-tabs{position:sticky;top:49px;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
 .adm-tab{font:inherit;font-size:12px;font-weight:700;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap;cursor:pointer}
 .adm-tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.adm-prev{margin:10px 16px 0;padding:9px 12px;border-radius:12px;background:#fff6e6;color:#8a5a00;font-size:12px;line-height:1.7}

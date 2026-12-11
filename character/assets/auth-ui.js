@@ -42,7 +42,7 @@
     '<div class="acard">' +
       '<button class="ax" type="button" aria-label="إغلاق">×</button>' +
       '<h2 id="atitle">دخول بحسابك</h2>' +
-      '<p class="anote" id="anote">من غير باسورد. اكتبي اسمك ورقمك وإيميلك، والكود هيجيلك على الإيميل.</p>' +
+      '<p class="anote" id="anote">من غير باسورد. اكتبي اسمك ورقمك وإيميلك. الكود بيظهر على الشاشة دلوقتي، وده وضع معاينة — لسه مفيش إيميل بيتبعت.</p>' +
       '<div class="astep" id="astep1">' +
         '<label class="albl" for="aname">الاسم</label>' +
         '<input class="ain" id="aname" type="text" autocomplete="name" placeholder="اسمك">' +
@@ -51,7 +51,7 @@
         '<input class="ain" id="aid" type="tel" inputmode="tel" autocomplete="tel" placeholder="010xxxxxxxx"></div>' +
         '<label class="albl" for="amail">الإيميل (الكود بيتبعت عليه)</label>' +
         '<input class="ain" id="amail" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com">' +
-        '<button class="btn ago" id="asend" type="button">ابعتيلي الكود على الإيميل</button>' +
+        '<button class="btn ago" id="asend" type="button">طلعيلي الكود</button>' +
       '</div>' +
       '<div class="astep" id="astep2" hidden>' +
         '<label class="albl" for="acode">الكود (6 أرقام)</label>' +
