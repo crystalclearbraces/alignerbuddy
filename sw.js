@@ -1,16 +1,7 @@
-/* عامل الخدمة: يخلي التطبيق يفتح من غير نت، ويستقبل الإشعارات بعدين. */
-var CACHE = "alignerbuddy-v1";
+/* عامل الخدمة: التطبيق يفتح من غير نت، والصفحة دايمًا بتيجي من الشبكة الأول. */
+var CACHE = "alignerbuddy-v2";
 var SHELL = [
-  "./",
-  "./index.html",
   "./manifest.webmanifest",
-  "./assets/design.css",
-  "./assets/char.css",
-  "./assets/home.css",
-  "./assets/ask-buddy.css",
-  "./assets/store.js",
-  "./assets/nav.js",
-  "./assets/auth-ui.js",
   "./assets/icon-192.png",
   "./assets/icon-512.png"
 ];
@@ -18,7 +9,8 @@ var SHELL = [
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: "reload" }); }));
-  }).catch(function () { /* لو حاجة ناقصة، التطبيق يفضل شغال من الشبكة */ }).then(function () { return self.skipWaiting(); }));
+  }).catch(function () { /* لو حاجة ناقصة، التطبيق يفضل شغال من الشبكة */ })
+    .then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function (e) {
@@ -27,33 +19,33 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+self.addEventListener("message", function (e) {
+  if (e.data === "cc-clear") {
+    e.waitUntil(caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+    }).then(function () { if (self.registration.unregister) return self.registration.unregister(); }));
+  }
+});
+
+/* الصفحة والملفات: الشبكة الأول دايمًا، والكاش بس لما النت يقطع.
+   كده أي تحديث بيوصل من غير ما نسخة قديمة تقفل الشاشة. */
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  /* الصفحة: الشبكة الأول، ولو مفيش نت نرجع النسخة المحفوظة */
-  if (req.mode === "navigate") {
-    e.respondWith(fetch(req).then(function (r) {
+  e.respondWith(fetch(req).then(function (r) {
+    if (r && r.status === 200 && r.type === "basic") {
       var copy = r.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      return r;
-    }).catch(function () {
-      return caches.match(req).then(function (m) { return m || caches.match("./index.html"); });
-    }));
-    return;
-  }
-
-  /* الملفات: الكاش الأول */
-  e.respondWith(caches.match(req).then(function (hit) {
-    if (hit) return hit;
-    return fetch(req).then(function (r) {
-      if (r && r.status === 200 && r.type === "basic") {
-        var copy = r.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      }
-      return r;
+    }
+    return r;
+  }).catch(function () {
+    return caches.match(req).then(function (m) {
+      if (m) return m;
+      if (req.mode === "navigate") return caches.match("./");
+      return Response.error();
     });
   }));
 });
