@@ -490,3 +490,12 @@ header.top .logo{display:none}
   align-self:flex-start;border:0;border-radius:14px;padding:11px 18px;
   background:var(--blue);color:#fff;font:inherit;font-weight:800;font-size:13.5px;
 }
+
+/* شيت الدخول: كود الدولة جنب الرقم */
+.arow{display:flex;gap:8px;align-items:center}
+.arow .acc{
+  flex:0 0 auto;font-size:13px;font-weight:800;color:var(--blue);
+  background:var(--blue-l);border-radius:14px;padding:12px 12px;direction:ltr;
+}
+.arow .acc[hidden]{display:none}
+.arow .ain{flex:1 1 auto}

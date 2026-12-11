@@ -48,8 +48,9 @@
         '<button class="atab" type="button" data-m="email">الإيميل</button>' +
       '</div>' +
       '<div class="astep" id="astep1">' +
-        '<label class="albl" for="aid">الرقم أو الإيميل</label>' +
-        '<input class="ain" id="aid" type="tel" inputmode="tel" autocomplete="tel" placeholder="٠١٠xxxxxxxx">' +
+        '<label class="albl" for="aid">رقم الموبايل (بكود الدولة ٢٠)</label>' +
+        '<div class="arow"><span class="acc" id="acc">+20</span>' +
+        '<input class="ain" id="aid" type="tel" inputmode="tel" autocomplete="tel" placeholder="٠١٠xxxxxxxx"></div>' +
         '<button class="btn ago" id="asend" type="button">ابعتيلي الكود</button>' +
       '</div>' +
       '<div class="astep" id="astep2" hidden>' +
@@ -79,6 +80,15 @@
     input.type = m === "email" ? "email" : "tel";
     input.inputMode = m === "email" ? "email" : "tel";
     input.placeholder = m === "email" ? "name@email.com" : "٠١٠xxxxxxxx";
+    input.autocomplete = m === "email" ? "email" : "tel";
+    /* الخانة نفسها بتتغيّر مع التاب، والخطوة ترجع لأول خطوة */
+    var lbl = sheet.querySelector('label[for="aid"]');
+    if (lbl) lbl.textContent = m === "email" ? "الإيميل" : "رقم الموبايل (بكود الدولة ٢٠)";
+    var cc = sheet.querySelector("#acc");
+    if (cc) cc.hidden = m === "email";
+    step1.hidden = false;
+    step2.hidden = true;
+    codeIn.value = "";
     say("");
   }
   tabs.forEach(function (t) { t.addEventListener("click", function () { setMethod(t.getAttribute("data-m")); }); });
