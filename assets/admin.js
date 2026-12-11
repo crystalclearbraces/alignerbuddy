@@ -78,8 +78,11 @@ function build() {
   v.appendChild(el('p', 'adm-prev', 'دور العيادة هنا على الجهاز بس: دي معاينة، مفيش مصادقة حقيقية لسه. الصلاحية الحقيقية هتتقرر من السيرفر وقت إنشاء الحساب، بمطابقة الرقم مع قائمة موظفي العيادة.'));
 
   const tabs = el('div', 'adm-tabs');
-  [['stages', 'كل المراحل'], ['chars', 'الشخصيات'], ['library', 'المكتبة'], ['list', 'المريضات'], ['buddy', 'بادي']].forEach(([k, label]) => {
-    const b = el('button', 'adm-tab' + ((view === k || (k === 'list' && view === 'patient') || (k === 'buddy' && view === 'buddy')) ? ' on' : ''), label);
+  [['list', 'المرضيات'], ['content', 'المحتوى'], ['buddy', 'بادي']].forEach(([k, label]) => {
+    const on = (k === 'list' && (view === 'list' || view === 'patient'))
+      || (k === 'content' && (view === 'content' || view === 'stages' || view === 'chars' || view === 'library'))
+      || (k === 'buddy' && view === 'buddy');
+    const b = el('button', 'adm-tab' + (on ? ' on' : ''), label);
     b.type = 'button';
     b.addEventListener('click', () => { view = k; openId = null; pickedCard = null; build(); v.scrollTop = 0; });
     tabs.appendChild(b);
@@ -90,6 +93,7 @@ function build() {
   v.appendChild(body);
 
   if (view === 'patient' && openId) renderPatient(body, openId);
+  else if (view === 'content') renderContent(body);
   else if (view === 'stages') renderStages(body);
   else if (view === 'chars') renderChars(body);
   else if (view === 'library') renderLibrary(body);
@@ -134,9 +138,7 @@ function renderHome(body) {
   body.appendChild(el('h2', 'adm-h', 'مراجعة المحتوى'));
   body.appendChild(el('p', 'adm-sub', 'كل حاجة زي ما المريضة هتشوفها، مفتوحة من غير قفل ولا تمويه.'));
   const nav = el('div', 'plist');
-  nav.appendChild(navRow('كل المراحل — 5 حالات', '54 مرحلة لكل حالة، مفتوحة كلها، والأربع سطور كاملة', 'stages'));
-  nav.appendChild(navRow('الشخصيات الخمسة', 'كل شكل جنب بعضه، وبمراحل من الأول للآخر', 'chars'));
-  nav.appendChild(navRow('مكتبة بادي', '44 موضوع · نص الرد · المصدر اللي اتبنى عليه', 'library'));
+  nav.appendChild(navRow('المحتوى', 'كل المراحل · الشخصيات الخمسة · مكتبة بادي', 'content'));
   body.appendChild(nav);
 
   body.appendChild(el('h2', 'adm-h', 'اسألي بادي من ناحية العيادة'));
@@ -144,6 +146,16 @@ function renderHome(body) {
   const bwrap = el('div', 'adm-card adm-buddy');
   body.appendChild(bwrap);
   mountAskBuddy(bwrap, { patient: { name: '', aligner: 1, total: 20 }, clinicWa: '20102844281' });
+}
+
+function renderContent(body) {
+  body.appendChild(el('h2', 'adm-h', 'المحتوى'));
+  body.appendChild(el('p', 'adm-sub', 'كل حاجة زي ما المريضة هتشوفها، مفتوحة من غير قفل ولا تمويه.'));
+  const nav = el('div', 'plist');
+  nav.appendChild(navRow('كل المراحل — 5 حالات', '54 مرحلة لكل حالة، مفتوحة كلها، والأربع سطور كاملة', 'stages'));
+  nav.appendChild(navRow('الشخصيات الخمسة', 'كل شكل جنب بعضه، وبمراحل من الأول للآخر', 'chars'));
+  nav.appendChild(navRow('مكتبة بادي', '44 موضوع · نص الرد · المصدر اللي اتبنى عليه', 'library'));
+  body.appendChild(nav);
 }
 
 function renderPatient(body, id) {
