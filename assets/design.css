@@ -522,3 +522,22 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .sheet,.sheetwrap,.buddy-sheet,.authsheet{max-width:100vw}
 /* أي شريط بيسحب أفقيًا جوه الصفحة يقفل عند حدوده وميحركش الصفحة */
 .stageqs,.buddy-chips,.vids,.vidgrid,.ladder{overscroll-behavior-x:contain}
+
+/* ---- بعد التقليم: كارت واحد للعداد بعرض الشاشة، وكارت التذكير بعرض الشاشة ---- */
+.factsbar{grid-template-columns:1fr}
+.factsbar .fact.wide{padding:14px 12px}
+.factsbar .fact.wide b{font-size:23px}
+.factsbar .fact.wide span{font-size:12px}
+.stack{grid-template-columns:1fr}
+.scc.wear{padding:16px 16px 14px;min-height:0}
+.scc.wear .eb{font-size:11.5px}
+.scc.wear .l1{font-size:15.5px;line-height:1.75;font-weight:800;color:#12344d}
+.scc.wear.haspose{padding-bottom:118px}
+.scc.wear .pose{width:104px;height:100px;inset-inline-end:10px;bottom:6px}
+
+/* زر إعدادات الخطة في الهيرو */
+.planset{position:absolute;inset-inline-start:10px;top:10px;display:inline-flex;align-items:center;gap:5px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font:inherit;
+  font-size:10.5px;font-weight:800;color:var(--blue);cursor:pointer;z-index:3}
+.planset:active{transform:translateY(1px)}
+.bodycard{position:relative}

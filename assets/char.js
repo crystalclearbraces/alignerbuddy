@@ -246,8 +246,8 @@
     $("#today").value = String(S.today);
     $("#daynow").textContent = "اليوم " + ar(S.today) + " من " + ar(S.totalDays);
     $("#grad").hidden = !st.complete;
-    $("#f-late").textContent = st.overdue > 0 ? ("+" + ar(st.overdue)) : "تمام";
-    $("#f-latecap").textContent = st.overdue > 0 ? "يوم تأخير" : "مفيش تأخير";
+    var fl = $("#f-late"); if (fl) fl.textContent = st.overdue > 0 ? ("+" + ar(st.overdue)) : "تمام";
+    var flc = $("#f-latecap"); if (flc) flc.textContent = st.overdue > 0 ? "يوم تأخير" : "مفيش تأخير";
 
     document.dispatchEvent(new CustomEvent("cc:stage", { detail: {
       stage: st.stage, expected: st.expected, today: S.today, daysLeft: st.daysLeft,

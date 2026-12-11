@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var FEED = 'https://alignerbuddy-bot.apathtojannah.workers.dev/feed.json?limit=8';
+  /* قاعدة البراند: سنان بس، مفيش وشوش. أي فيديو اتشاف فيه وش بيتشال من الفيد هنا. */
+  var NO_FACES = ['8bK9FJ_z1wk'];
   var box = document.getElementById('videos');
   if (!box) return;
   var grid = document.getElementById('vidgrid');
@@ -23,7 +25,12 @@
   fetch(FEED, { credentials: 'omit', mode: 'cors' })
     .then(function (r) { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); })
     .then(function (d) {
-      var vids = (d && d.videos) || [];
+      var vids = ((d && d.videos) || []).filter(function (x) {
+        if (!x) return false;
+        var id = String(x.id || '');
+        if (NO_FACES.indexOf(id) >= 0) return false;
+        return String(x.url || '').indexOf('8bK9FJ_z1wk') < 0;
+      });
       if (!vids.length) return;
       if (head) head.textContent = (d.series && String(d.series).trim()) ? d.series : 'فيديوهات';
       grid.textContent = '';

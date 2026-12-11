@@ -168,36 +168,6 @@
     var d = data(S.stage);
     var i;
 
-    /* في مرحلتك — أول ٣ شهور كلام عن الالتزام بس، وبعدها الفرق بيبدأ يبان.
-       الكلام من عندها بالحرف. */
-    var tip = el("button", "scc tip");
-    tip.type = "button";
-    tip.appendChild(el("span", "eb", "في مرحلتك"));
-    tip.appendChild(el("span", "l1", S.today <= 90 ? "لسه بدري على الفرق. التزمي بالألينر." : "من هنا يبدأ الفرق."));
-    tip.appendChild(poseSlot("waiting")); tip.classList.add("haspose");
-    tip.addEventListener("click", function () { openSheet(S.stage); });
-    box.appendChild(tip);
-
-    /* حاجة واحدة النهاردة — أول حاجة لسه معملهاش */
-    var next = -1;
-    for (i = 0; i < d.items.length; i++) if (!isOn(S.stage, i)) { next = i; break; }
-    var one = el("button", "scc one");
-    one.type = "button";
-    one.appendChild(el("span", "eb", "حاجة واحدة النهاردة"));
-    if (next >= 0) {
-      one.appendChild(el("span", "l1", d.items[next].t));
-      one.appendChild(el("span", "l2", d.items[next].why));
-      one.appendChild(el("span", "go", "افتحي المرحلة ←"));
-    } else {
-      one.appendChild(el("span", "l1", "خلصتي كل حاجة في المرحلة دي"));
-      one.appendChild(el("span", "l2", "برافو عليكي."));
-      one.appendChild(el("span", "go", "المرحلة اللي بعدها ←"));
-      one.classList.add("alldone");
-      one.appendChild(poseSlot("celebrating")); one.classList.add("haspose");
-    }
-    one.addEventListener("click", function () { openSheet(S.stage); });
-    box.appendChild(one);
-
     /* تذكير اللبس والنضافة */
     var wear = el("button", "scc wear" + (S.fade > 0.05 ? " late" : ""));
     wear.type = "button";
@@ -260,7 +230,7 @@
 
         var end = el("span", "end");
         if (now) {
-          end.appendChild(el("span", "nowpill", "انتِ هنا"));
+
           var c = count(n);
           if (c) end.appendChild(el("span", "count", num(c) + "/" + num(d.items.length)));
         } else if (past) {
@@ -300,7 +270,7 @@
     var tt = el("div");
     var ttHead = el("div", "tt");
     ttHead.appendChild(el("span", "num", "المرحلة " + num(n) + " من " + num(S.total) +
-      (n === S.stage ? " · انتِ هنا" : past ? " · مرحلة عدت" : "")));
+      (past ? " · مرحلة عدت" : "")));
     ttHead.appendChild(el("span", "tg", tagFor(n)));
     tt.appendChild(ttHead);
     tt.appendChild(el("div", "sub", "اليوم " + num(dayFrom(n)) + " – " + num(dayTo(n))));
