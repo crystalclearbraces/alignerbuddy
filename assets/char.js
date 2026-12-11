@@ -248,7 +248,6 @@
     $("#f-late").textContent = st.overdue > 0 ? ("+" + ar(st.overdue)) : "تمام";
     $("#f-latecap").textContent = st.overdue > 0 ? "يوم تأخير" : "مفيش تأخير";
 
-    drawCard($("#cardcv"), st.stage);
     document.dispatchEvent(new CustomEvent("cc:stage", { detail: {
       stage: st.stage, expected: st.expected, today: S.today, daysLeft: st.daysLeft,
       overdue: st.overdue, fade: fade, complete: st.complete,
@@ -283,12 +282,8 @@
       .map(function (k) { return { k: k, label: LINE_LABEL[k], text: src[k] }; });
   }
 
-  var CARDW = 1080, CARDH = 1350;
   var cardImgs = {};
 
-  var LOGO = new Image(), LOGO_OK = false;
-  LOGO.onload = function () { LOGO_OK = true; var cv = $("#cardcv"); if (cv) drawCard(cv, clamp(S.confirmed, 1, stages())); };
-  LOGO.src = "assets/logo.png";
 
   function charImage(stage, cb) {
     if (STAGE_ART_DIR) {
@@ -338,203 +333,6 @@
     var c = S.caseType || "default";
     return STAGE_ART_DIR + c + "/" + (stage < 10 ? "0" : "") + stage + ".png";
   }
-
-  function drawCard(cv, stage) {
-    var ctx = cv.getContext("2d");
-    var W = cv.width, H = cv.height;
-    var src = stageContent(stage);
-    var items = stageItems(stage);
-    var c = {
-      head: "المرحلة " + stage + (src && src.tag ? " — " + src.tag : ""),
-      lines: cardLines(src),
-      todo: items[0] ? items[0].t : ""
-    };
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    ctx.direction = "rtl";
-    ctx.textBaseline = "alphabetic";
-
-    /* warm background, the way a week-by-week app feels */
-    var g = ctx.createLinearGradient(0, 0, W * 0.4, H);
-    g.addColorStop(0, "#FFFFFF"); g.addColorStop(0.45, "#F2F9FF"); g.addColorStop(1, "#F1EEFB");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    var blobs = [[200, 240, 400, "rgba(146,201,242,0.34)"], [930, 400, 440, "rgba(190,178,240,0.30)"],
-                 [140, 1080, 430, "rgba(214,232,250,0.50)"], [960, 1140, 400, "rgba(190,178,240,0.24)"]];
-    for (var i = 0; i < blobs.length; i++) {
-      var b = blobs[i], rg = ctx.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
-      rg.addColorStop(0, b[3]); rg.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-    }
-
-    /* a little confetti so the card has life without noise */
-    var dots = [[120, 420, 7, "#92C9F2"], [980, 300, 6, "#C9BDF5"], [150, 780, 5, "#B7D9F3"],
-                [930, 800, 8, "#C9BDF5"], [70, 620, 4, "#92C9F2"], [1010, 640, 5, "#AFC9EE"],
-                [300, 170, 5, "#C9BDF5"], [820, 150, 6, "#92C9F2"], [1040, 980, 5, "#B7D9F3"],
-                [60, 980, 6, "#AFC9EE"]];
-    ctx.globalAlpha = 0.5;
-    for (var d = 0; d < dots.length; d++) {
-      ctx.beginPath(); ctx.arc(dots[d][0], dots[d][1], dots[d][2], 0, Math.PI * 2);
-      ctx.fillStyle = dots[d][3]; ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-
-    /* the clinic mark */
-    var lw = 150, lh = LOGO_OK && LOGO.naturalWidth ? lw * LOGO.naturalHeight / LOGO.naturalWidth : 94;
-    var pad = 12, bx = W / 2 - lw / 2 - pad, by = 22;
-    ctx.save();
-    ctx.shadowColor = "rgba(18,52,77,0.14)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 8;
-    ctx.fillStyle = "#ffffff";
-    rrect(ctx, bx, by, lw + pad * 2, lh + pad * 2, 22); ctx.fill();
-    ctx.restore();
-    if (LOGO_OK && LOGO.naturalWidth) ctx.drawImage(LOGO, W / 2 - lw / 2, by + pad, lw, lh);
-
-    /* placeholder marker */
-    ctx.font = '800 22px Cairo, sans-serif';
-    var mt = "نسخة تجريبية · مسودة";
-    var mw = ctx.measureText(mt).width + 34;
-    ctx.fillStyle = "rgba(255,255,255,0.86)";
-    rrect(ctx, W - mw - 32, 40, mw, 44, 22); ctx.fill();
-    ctx.fillStyle = "#4A6E8A"; ctx.textAlign = "center";
-    ctx.fillText(mt, W - mw / 2 - 32, 70);
-
-    /* hero: the character on a warm circle */
-    var cx = W / 2, cy = 380, r = 220;
-    ctx.save();
-    ctx.shadowColor = "rgba(77,159,220,0.26)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18;
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    var hg = ctx.createRadialGradient(cx - 90, cy - 110, 40, cx, cy, r);
-    hg.addColorStop(0, "#FFFFFF"); hg.addColorStop(0.58, "#EEF7FE"); hg.addColorStop(1, "#E3DEF6");
-    ctx.fillStyle = hg; ctx.fill();
-    ctx.restore();
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(146,201,242,0.55)"; ctx.lineWidth = 8; ctx.stroke();
-
-    /* how far through the plan she is, drawn as a ring */
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (stage / stages()));
-    ctx.strokeStyle = "#1C6FA8"; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.stroke();
-
-    charImage(stage, function (img) {
-      if (img) ctx.drawImage(img, cx - 210, cy - 210, 420, 420);
-    });
-
-    /* the stage badge, sitting on the edge of the circle */
-    var st = "المرحلة " + stage + " من " + stages();
-    ctx.font = '900 32px Cairo, sans-serif';
-    var sw = ctx.measureText(st).width + 72;
-    var sy = cy + r - 30;
-    ctx.save();
-    ctx.shadowColor = "rgba(20,80,122,0.34)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
-    var pg = ctx.createLinearGradient(0, sy, 0, sy + 72);
-    pg.addColorStop(0, "#2A86C4"); pg.addColorStop(1, "#14507A");
-    ctx.fillStyle = pg;
-    rrect(ctx, cx - sw / 2, sy, sw, 72, 36); ctx.fill();
-    ctx.restore();
-    ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
-    ctx.fillText(st, cx, sy + 48);
-
-    /* day range */
-    ctx.font = '700 24px Cairo, sans-serif';
-    ctx.fillStyle = "#5C7386";
-    ctx.fillText("اليوم " + ((stage - 1) * DAYS + 1) + " – " + Math.min(stage * DAYS, S.totalDays), cx, sy + 116);
-
-    /* headline + her case's lines, fitted so the card never overflows */
-    var cardTop = 716, cardX = 58, cardW = W - 116;
-    var bodyLast = 1124, textTop = cardTop + 26;
-    var headFont = '900 42px Cairo, sans-serif';
-    ctx.font = headFont;
-    var head = wrapText(ctx, c.head, cardW - 72);
-    if (head.length > 2) head = head.slice(0, 2);
-    var headH = head.length * 52;
-
-    var tries = [c.lines, c.lines.slice(0, 3), c.lines.filter(function (l) { return l.k === "doing" || l.k === "calm"; })];
-    var sizes = [[29, 46], [26, 42], [24, 38]];
-    var pick = null;
-    for (var t2 = 0; t2 < tries.length && !pick; t2++) {
-      var set = tries[t2];
-      if (!set.length) continue;
-      for (var s2 = 0; s2 < sizes.length; s2++) {
-        ctx.font = '700 ' + sizes[s2][0] + 'px Cairo, sans-serif';
-        var blocks = [], total = 0;
-        for (var li = 0; li < set.length; li++) {
-          var ls = wrapText(ctx, set[li].text, cardW - 96);
-          if (ls.length > 2) ls = ls.slice(0, 2);
-          blocks.push({ label: set[li].label, lines: ls });
-          total += 30 + ls.length * sizes[s2][1] + 14;
-        }
-        if (textTop + headH + 14 + total <= bodyLast || (t2 === tries.length - 1 && s2 === sizes.length - 1)) {
-          pick = { size: sizes[s2], blocks: blocks, total: total };
-          break;
-        }
-      }
-    }
-    if (!pick) pick = { size: sizes[2], blocks: [], total: 0 };
-
-    var cardH = Math.max(320, (bodyLast - cardTop));
-    ctx.save();
-    ctx.shadowColor = "rgba(18,52,77,0.13)"; ctx.shadowBlur = 36; ctx.shadowOffsetY = 14;
-    ctx.fillStyle = "#ffffff";
-    rrect(ctx, cardX, cardTop, cardW, cardH, 32); ctx.fill();
-    ctx.restore();
-
-    ctx.textAlign = "center";
-    ctx.font = headFont; ctx.fillStyle = "#12344d";
-    for (var h = 0; h < head.length; h++) ctx.fillText(head[h], cx, cardTop + 62 + h * 52);
-
-    var y = cardTop + 62 + head.length * 52 + 10;
-    for (var bi = 0; bi < pick.blocks.length; bi++) {
-      var bl = pick.blocks[bi];
-      ctx.font = '800 21px Cairo, sans-serif';
-      ctx.fillStyle = "#1C6FA8";
-      ctx.fillText(bl.label, cx, y + 20);
-      y += 26;
-      ctx.font = '700 ' + pick.size[0] + 'px Cairo, sans-serif';
-      ctx.fillStyle = "#41505E";
-      for (var l2 = 0; l2 < bl.lines.length; l2++) {
-        ctx.fillText(bl.lines[l2], cx, y + pick.size[0] * 0.82 + l2 * pick.size[1]);
-      }
-      y += bl.lines.length * pick.size[1] + 12;
-    }
-
-    /* one small thing to do */
-    var ay = 1146, ah = 126;
-    ctx.save();
-    ctx.shadowColor = "rgba(28,111,168,0.20)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
-    ctx.fillStyle = "#EAF5FD";
-    rrect(ctx, cardX, ay, cardW, ah, 28); ctx.fill();
-    ctx.restore();
-    ctx.fillStyle = "#1C6FA8";
-    rrect(ctx, cardX + cardW - 12, ay + 24, 9, ah - 48, 5); ctx.fill();
-
-    ctx.textAlign = "right";
-    ctx.font = '800 24px Cairo, sans-serif';
-    ctx.fillStyle = "#14507A";
-    ctx.fillText("حاجة صغيرة تعمليها", cardX + cardW - 40, ay + 42);
-    ctx.font = '700 27px Cairo, sans-serif';
-    ctx.fillStyle = "#12344d";
-    var todo = wrapText(ctx, c.todo, cardW - 110);
-    for (var k = 0; k < todo.length && k < 2; k++) ctx.fillText(todo[k], cardX + cardW - 40, ay + 80 + k * 38);
-
-    /* footer */
-    ctx.textAlign = "center";
-    ctx.font = '700 21px Cairo, sans-serif';
-    ctx.fillStyle = "#6B7280";
-    ctx.fillText("AlignerBuddy · كريستال كلير · معاينة داخلية · النص مسودة", cx, H - 30);
-  }
-
-  function cardBlob(stage) {
-    return new Promise(function (res) {
-      var cv = document.createElement("canvas");
-      cv.width = CARDW; cv.height = CARDH;
-      drawCard(cv, stage);
-      setTimeout(function () { cv.toBlob(function (b) { res(b); }, "image/png"); }, 260);
-    });
-  }
-
-  function cardName(stage) { return "crystal-clear-stage-" + stage + ".png"; }
-
-  function note(msg) { var n = $("#cardnote"); if (n) n.textContent = msg; }
 
   function setPlan(months) {
     S.totalDays = Math.max(10, Math.round(Number(months) * 30));
@@ -590,36 +388,6 @@
       paint();
     });
     $("#reset").addEventListener("click", function () { S.confirmed = 1; S.today = 6; paint(); });
-
-    $("#carddl").addEventListener("click", function () {
-      var stage = clamp(S.confirmed, 1, stages());
-      note("بنجهّز البطاقة…");
-      cardBlob(stage).then(function (blob) {
-        if (!blob) { note("مش قادرين نجهّز البطاقة هنا."); return; }
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url; a.download = cardName(stage);
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        note("البطاقة اتنزّلت.");
-      });
-    });
-
-    $("#cardshare").addEventListener("click", function () {
-      var stage = clamp(S.confirmed, 1, stages());
-      note("بنجهّز البطاقة…");
-      cardBlob(stage).then(function (blob) {
-        if (!blob) { note("مش قادرين نجهّز البطاقة هنا."); return; }
-        var file = new File([blob], cardName(stage), { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], text: "AlignerBuddy · المرحلة " + stage + " من " + stages() })
-            .then(function () { note("اتشاركت."); })
-            .catch(function () { note("المشاركة اتقفلت، جرّبي التنزيل."); });
-        } else {
-          note("المشاركة مش متاحة هنا، استخدمي التنزيل.");
-        }
-      });
-    });
   }
 
   /* the home build (ladder, stage sheet, daily stack) draws the same character */
