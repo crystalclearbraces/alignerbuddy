@@ -2,8 +2,8 @@
    The engine and the chat UI are the Ask Buddy build's own files; this only mounts
    them, keeps the aligner number in step with the demo, and keeps the history on
    this device so the "you asked two days ago" follow-up can work. */
-import { mountAskBuddy } from './ask-buddy-ui.js';
-import { TOPICS } from './ask-buddy-engine.js';
+import { mountAskBuddy } from './ask-buddy-ui.js?v=8';
+import { TOPICS } from './ask-buddy-engine.js?v=8';
 
 var KEY = "cc_ask_history_v1";
 var root = document.getElementById("buddy");
