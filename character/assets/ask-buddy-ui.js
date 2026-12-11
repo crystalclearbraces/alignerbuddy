@@ -2,8 +2,8 @@
 // الاستخدام:  <script type="module" src="ask-buddy-ui.js"></script>
 //             import { mountAskBuddy } from './ask-buddy-ui.js';
 //             mountAskBuddy(document.getElementById('buddy'), { patient: {name, aligner, total}, clinicWa: '20102844281' });
-import { ask, TOPICS } from './ask-buddy-engine.js';
-import { refsFor, noteFor } from './ask-buddy-refs.js';
+import { ask, TOPICS } from './ask-buddy-engine.js?v=8';
+import { refsFor, noteFor } from './ask-buddy-refs.js?v=8';
 
 const CHIPS = [
     'الاينر الجديد بيوجعني',

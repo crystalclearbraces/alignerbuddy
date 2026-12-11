@@ -8,7 +8,7 @@ function firstSentence(x) {
   return i === -1 ? s0 : s0.slice(0, i + 1);
 }
 
-import { TOPICS } from './ask-buddy-library.js';
+import { TOPICS } from './ask-buddy-library.js?v=8';
 export { TOPICS };
 
 // كل موضوع ليه جيرانه، عشان الاقتراحات تحت المحادثة تبقى أسئلة ليها علاقة بالسؤال اللي اتجاوب.
