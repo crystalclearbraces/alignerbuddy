@@ -154,7 +154,7 @@
   /* مكان لصور الشخصية الخمسة. لو الملف لسه مش موجود، مفيش حاجة بتظهر ومفيش أيقونة مكسورة. */
   function poseSlot(pose) {
     var im = document.createElement("img");
-    im.className = "pose";
+    im.className = "pose pose-" + pose;
     im.alt = "";
     im.setAttribute("aria-hidden", "true");
     im.onerror = function () { if (im.parentNode) im.parentNode.removeChild(im); };
@@ -174,7 +174,7 @@
     tip.type = "button";
     tip.appendChild(el("span", "eb", "في مرحلتك"));
     tip.appendChild(el("span", "l1", S.today <= 90 ? "لسه بدري على الفرق. التزمي بالألينر." : "من هنا يبدأ الفرق."));
-    tip.appendChild(poseSlot("wait"));
+    tip.appendChild(poseSlot("waiting")); tip.classList.add("haspose");
     tip.addEventListener("click", function () { openSheet(S.stage); });
     box.appendChild(tip);
 
@@ -193,6 +193,7 @@
       one.appendChild(el("span", "l2", "برافو عليكي."));
       one.appendChild(el("span", "go", "المرحلة اللي بعدها ←"));
       one.classList.add("alldone");
+      one.appendChild(poseSlot("celebrating")); one.classList.add("haspose");
     }
     one.addEventListener("click", function () { openSheet(S.stage); });
     box.appendChild(one);
@@ -204,7 +205,8 @@
     /* قواعد اللبس — تلات سطور وبس، بالكلام اللي هي كتبته */
     var RULES = ["22 ساعة في اليوم", "بره وقت الأكل والشرب السخن", "نظفيه بماية فاترة وفرشاة"];
     RULES.forEach(function (t) { wear.appendChild(el("span", "l1", t)); });
-    wear.appendChild(poseSlot("brush"));
+    var hr = new Date().getHours();
+    wear.appendChild(poseSlot(hr >= 21 || hr < 5 ? "asleep" : "brushing")); wear.classList.add("haspose");
     wear.addEventListener("click", function () {
       if (S.fade > 0.05) {                       /* the fix is the confirmation, not an article */
         var dp = document.querySelector(".demo"); if (dp) dp.open = true;

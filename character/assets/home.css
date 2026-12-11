@@ -21,11 +21,11 @@
 .scc{position:relative;text-align:start;font:inherit;cursor:pointer;background:#fff;border:1px solid #edf3fb;border-radius:20px;
   padding:12px 12px 11px;box-shadow:0 8px 22px rgba(18,52,77,.06);min-height:116px;display:flex;flex-direction:column;gap:5px;color:#12344d}
 .scc:active{transform:translateY(1px)}
-.scc .eb{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#1c6fa8}
+.scc .eb{flex:none;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#1c6fa8}
 .scc .eb::before{content:"";width:5px;height:5px;border-radius:50%;background:#3f9bd6;flex:none}
-.scc .l1{font-size:12px;font-weight:800;line-height:1.45;color:#12344d;
+.scc .l1{flex:none;font-size:12px;font-weight:800;line-height:1.45;color:#12344d;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.scc .l2{font-size:10.8px;font-weight:700;line-height:1.5;color:#7c8b99;
+.scc .l2{flex:none;font-size:10.8px;font-weight:700;line-height:1.5;color:#7c8b99;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .scc .go{margin-top:auto;font-size:10.5px;font-weight:800;color:#1c6fa8}
 .scc.tip{background:linear-gradient(165deg,#fff,#f6fbff)}
@@ -191,7 +191,12 @@
 .cc-star{position:absolute;font-size:20px;line-height:1;color:#f2c14e;pointer-events:none;z-index:8;animation:ccStar 520ms ease-out both}
 
 /* الصور الخمسة جانب الكروت — بتظهر لو الملف موجود، وبتختفي لو لسه */
-.pose{width:54px;height:54px;object-fit:contain;flex:none;align-self:flex-start;margin-inline-start:8px;pointer-events:none}
+.scc .pose{position:absolute;inset-inline-end:6px;bottom:4px;width:96px;height:92px;object-fit:contain;object-position:bottom center;pointer-events:none;opacity:.96}
+.scc.haspose{padding-bottom:100px}
+.scc.tip .l1{-webkit-line-clamp:none;display:block;overflow:visible;line-height:1.6;padding-bottom:3px}
+.pose-celebrating{transform:translateY(3px)}
+.pose-waiting{transform:translateY(-2px)}
+.pose-asleep{transform:translateY(1px)}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
