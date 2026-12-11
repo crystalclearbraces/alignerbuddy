@@ -104,7 +104,8 @@
   function renderPlan() {
     var bar = $("#planbar"); if (!bar) return;
     var pct = Math.round((S.stage / S.total) * 100);
-    bar.querySelector(".pstage").textContent = S.complete ? "خلصتي الـ " + num(S.total) + " مرحلة" : "المرحلة " + num(S.stage) + " من " + num(S.total);
+    var pst = bar.querySelector(".pstage");
+    if (pst) pst.textContent = S.complete ? "خلصتي الـ " + num(S.total) + " مرحلة" : "المرحلة " + num(S.stage) + " من " + num(S.total);
     bar.querySelector(".pday").textContent = "اليوم " + num(Math.min(S.today, S.totalDays)) + " من " + num(S.totalDays);
     bar.querySelector(".pbar i").style.width = pct + "%";
     var pf = bar.querySelector(".pfoot");
