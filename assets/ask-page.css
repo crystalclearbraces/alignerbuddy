@@ -1,0 +1,82 @@
+/* صفحة اسألي بادي الكاملة — عرض الشاشة، محادثة بتكبر وبتتسكرول، وخانة كتابة ثابتة فوق الكيبورد */
+:root{ --ds-page:#eef5fb; }
+html,body{margin:0;padding:0}
+body.askpage{
+  height:var(--vvh,100dvh);
+  min-height:var(--vvh,100dvh);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:#eef5fb;color:#0f173c;
+  font-family:'Cairo',-apple-system,'Segoe UI',Tahoma,sans-serif;font-weight:700;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ---- الهيدر ---- */
+.asktop{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:calc(9px + env(safe-area-inset-top)) 14px 9px;
+  background:#fff;border-bottom:1px solid #e6eefb;
+}
+.askback{
+  display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;
+  text-decoration:none;color:#1c6fa8;font-size:13px;font-weight:800;
+  background:#f2f8fe;border:1px solid #dbeaf7;border-radius:999px;padding:6px 10px;
+}
+.askback svg{flex:0 0 auto}
+.askbrand{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25}
+.askname{font-size:16px;font-weight:800;color:#12344d}
+.asksub{font-size:11px;font-weight:700;color:#6b7c8f}
+/* الكيبورد مفتوح: نسيب المساحة للمحادثة بدل الشرائط */
+body.kbd #buddy .buddy-chips,
+body.kbd #buddy .buddy-demo,
+body.kbd #buddy .buddy-tools{display:none}
+body.kbd .askmain{padding-top:6px}
+
+/* ---- المساحة اللي فيها المحادثة ---- */
+.askmain{
+  flex:1 1 auto;min-height:0;display:flex;
+  width:100%;max-width:760px;margin:0 auto;box-sizing:border-box;
+  padding:10px 12px calc(8px + env(safe-area-inset-bottom));
+}
+.askchips{display:none}
+
+#buddy{
+  flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0;
+  display:flex;flex-direction:column;gap:10px;
+}
+
+/* المحادثة: هي اللي بتكبر وبتتسكرول، مش الصفحة */
+#buddy .buddy-chat{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:#fff;border:1px solid #e6eefb;border-radius:18px;
+  padding:14px;gap:12px;
+}
+#buddy .buddy-tools{flex:0 0 auto;margin:0}
+#buddy .buddy-chips{flex:0 0 auto}
+#buddy .buddy-input{flex:0 0 auto}
+#buddy .buddy-demo{flex:0 0 auto;padding-bottom:2px}
+
+/* ---- مقاس القراية: النص كبير ومريح ---- */
+#buddy .buddy-hello{font-size:16px;line-height:1.8}
+#buddy .buddy-bubble{font-size:16px;line-height:1.7;max-width:82%}
+#buddy .buddy-card{max-width:100%;padding:15px 16px}
+#buddy .buddy-card-title{font-size:18px;line-height:1.4;margin-bottom:10px}
+#buddy .buddy-say{font-size:16px;line-height:1.75}
+#buddy ul.buddy-do{font-size:16px;line-height:1.7}
+#buddy ul.buddy-do li{margin-bottom:5px}
+#buddy .buddy-part p,#buddy .buddy-part li,#buddy .buddy-lesson p{font-size:16px;line-height:1.8}
+#buddy .buddy-q{font-size:16px;line-height:1.6}
+#buddy .buddy-opt{font-size:15.5px;padding:13px 14px;line-height:1.6}
+#buddy .buddy-chip{font-size:14px;padding:10px 14px}
+#buddy .buddy-fb{font-size:15px}
+#buddy .buddy-more{font-size:14px;padding:9px 16px}
+
+/* ---- خانة الكتابة ---- */
+#buddy .buddy-input input{font-size:16px;padding:14px 16px}
+#buddy .buddy-send{font-size:16px;padding:14px 20px;flex:0 0 auto}
+#buddy .buddy-input{box-shadow:0 -6px 16px rgba(18,52,77,.04)}
+
+/* على الشاشات الكبيرة نقفل العرض شوية */
+@media (min-width:820px){
+  .askmain{max-width:760px;padding:14px 16px}
+  #buddy .buddy-chat{padding:18px}
+}

@@ -215,6 +215,7 @@ footer{display:none}
   padding:9px 6px;min-height:56px;cursor:pointer;
 }
 .tab svg{width:19px;height:19px;display:block}
+a.tab{text-decoration:none;color:var(--mut)}
 .tab .ic{font-size:16px;line-height:1}
 .tab.on{background:var(--blue);border-color:var(--blue);color:var(--white);box-shadow:0 10px 22px rgba(28,111,168,.28)}
 

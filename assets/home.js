@@ -380,9 +380,8 @@
       msg = "مرحبًا كريستال كلير، عندي حاجة عايزة أسأل عنها الدكتور: " + label + " (المرحلة " + n + ")";
       toast("دي حاجة تكلمي فيها العيادة على 01028444281.");
     } else {
-      document.dispatchEvent(new CustomEvent("cc:ask", { detail: { topic: it.topic } }));
-      if (window.ccView) window.ccView("ask");
       closeSheet();
+      location.href = "/ask?topic=" + encodeURIComponent(it.topic || "");
       return;
     }
     var a = document.createElement("a");
