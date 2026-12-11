@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AlignerBuddy · كريستال كلير</title>
 <meta name="theme-color" content="#eaf3fb">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.ytimg.com; connect-src 'self' https://alignerbuddy-bot.apathtojannah.workers.dev; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/cc-icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/cc-icon-32.png">
@@ -79,6 +79,11 @@
 
     <div class="sechead"><h2>النهاردة</h2></div>
     <section class="stack" id="stack" aria-label="كروت النهاردة"></section>
+
+    <section class="videos" id="videos" hidden aria-labelledby="vidhead">
+      <div class="sechead"><h2 id="vidhead">فيديوهات</h2></div>
+      <div class="vidgrid" id="vidgrid"></div>
+    </section>
 
     <section class="planbar" id="planbar" aria-label="خطتك">
       <div class="ptop"><span class="pstage">المرحلة ١ من ٢٠</span><span class="pday">اليوم ١</span><button class="editplan" id="editplan" type="button">تعديل</button></div>
@@ -174,6 +179,8 @@
 <script src="assets/char.js?v=6"></script>
 <script src="assets/home.js?v=6"></script>
 <script src="assets/start.js?v=6"></script>
+<script src="assets/videos.js?v=1" defer></script>
+<script src="assets/visit.js?v=1" defer></script>
 <script src="assets/nav.js?v=6"></script>
 <script src="assets/auth-ui.js?v=6"></script>
 <script src="assets/pwa.js?v=6"></script>
