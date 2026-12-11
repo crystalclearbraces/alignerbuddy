@@ -115,20 +115,66 @@
   }
 
   /* ---------- the daily stack: one line from her case, one thing, wear, video ---------- */
+
+  /* ---------- حركة قصيرة ومحدودة: مفيش أي لوب، وبتقف لو الجهاز طالب حركة أقل ---------- */
+  function noMotion() {
+    try { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+  }
+  function hopAndBlink() {
+    if (noMotion()) return;
+    var cw = document.getElementById("charwrap");
+    if (!cw) return;
+    cw.classList.remove("cc-hop", "cc-blink");
+    void cw.offsetWidth;                     /* restart the animation */
+    cw.classList.add("cc-hop", "cc-blink");
+    setTimeout(function () { cw.classList.remove("cc-hop", "cc-blink"); }, 420);
+  }
+  function sparkAt(btn) {
+    if (noMotion() || !btn) return;
+    btn.classList.remove("spark");
+    void btn.offsetWidth;
+    btn.classList.add("spark");
+    setTimeout(function () { btn.classList.remove("spark"); }, 320);
+  }
+  function starsOver(host) {
+    if (noMotion() || !host) return;
+    for (var k = 0; k < 2; k++) {
+      (function (k) {
+        var st = document.createElement("span");
+        st.className = "cc-star";
+        st.textContent = "★";
+        st.style.left = (18 + k * 34) + "px";
+        st.style.top = (k ? 40 : 74) + "px";
+        st.style.animationDelay = (k * 70) + "ms";
+        host.appendChild(st);
+        setTimeout(function () { if (st.parentNode) st.parentNode.removeChild(st); }, 700);
+      })(k);
+    }
+  }
+  /* مكان لصور الشخصية الخمسة. لو الملف لسه مش موجود، مفيش حاجة بتظهر ومفيش أيقونة مكسورة. */
+  function poseSlot(pose) {
+    var im = document.createElement("img");
+    im.className = "pose";
+    im.alt = "";
+    im.setAttribute("aria-hidden", "true");
+    im.onerror = function () { if (im.parentNode) im.parentNode.removeChild(im); };
+    im.src = "assets/poses/" + pose + ".png";
+    return im;
+  }
+
   function renderStack() {
     var box = $("#stack"); if (!box) return;
     box.textContent = "";
     var d = data(S.stage);
     var i;
 
-    /* نصيحة اليوم — واحدة من أربع جمل الحالة، بتلف كل يوم */
-    var LINES = [["بتعمل إيه", d.doing], ["هتحسي بإيه", d.feel], ["بيتظبط إزاي", d.closing], ["متقلقيش ليه", d.calm]];
-    var pick = LINES[S.today % LINES.length] || LINES[0];
+    /* في مرحلتك — أول ٣ شهور كلام عن الالتزام بس، وبعدها الفرق بيبدأ يبان.
+       الكلام من عندها بالحرف. */
     var tip = el("button", "scc tip");
     tip.type = "button";
     tip.appendChild(el("span", "eb", "في مرحلتك"));
-    tip.appendChild(el("span", "l1", pick[1]));
-    tip.appendChild(el("span", "l2", pick[0]));
+    tip.appendChild(el("span", "l1", S.today <= 90 ? "لسه بدري على الفرق. التزمي بالألينر." : "من هنا يبدأ الفرق."));
+    tip.appendChild(poseSlot("wait"));
     tip.addEventListener("click", function () { openSheet(S.stage); });
     box.appendChild(tip);
 
@@ -155,25 +201,10 @@
     var wear = el("button", "scc wear" + (S.fade > 0.05 ? " late" : ""));
     wear.type = "button";
     wear.appendChild(el("span", "eb", "تذكير اللبس والنضافة"));
-    var wl1, wl2;
-    if (S.complete) {
-      wl1 = "الخطة خلصت — المثبت هو اللي بيكمّل";
-      wl2 = "المثبت بيشتغل بالساعات زي الاينر.";
-    } else if (S.fade > 0.05) {
-      wl1 = "لسه مأكدتيش إنك لبستي المرحلة " + num(S.stage);
-      wl2 = "دوسي وأكدي عشان يرجع.";
-    } else if (S.daysLeft <= 0) {
-      wl1 = "آخر يوم في الاينر ده";
-      wl2 = "نضّفي الاينر مرتين النهاردة.";
-    } else if (S.daysLeft <= 2) {
-      wl1 = "فاضل " + num(S.daysLeft) + " يوم على تغيير الاينر";
-      wl2 = "نضّفي الاينر مرتين النهاردة.";
-    } else {
-      wl1 = "يوم " + num(Math.max(1, S.today - (S.stage - 1) * S.days)) + " من " + num(S.days);
-      wl2 = "نضّفي الاينر مرتين، وماية باردة.";
-    }
-    wear.appendChild(el("span", "l1", wl1));
-    wear.appendChild(el("span", "l2", wl2));
+    /* قواعد اللبس — تلات سطور وبس، بالكلام اللي هي كتبته */
+    var RULES = ["22 ساعة في اليوم", "بره وقت الأكل والشرب السخن", "نظفيه بماية فاترة وفرشاة"];
+    RULES.forEach(function (t) { wear.appendChild(el("span", "l1", t)); });
+    wear.appendChild(poseSlot("brush"));
     wear.addEventListener("click", function () {
       if (S.fade > 0.05) {                       /* the fix is the confirmation, not an article */
         var dp = document.querySelector(".demo"); if (dp) dp.open = true;
@@ -323,7 +354,18 @@
         refreshPg();
         renderStack();
         renderLadder();
-        if (nowOn) toast("اتعلمت ✓");
+        if (nowOn) {
+          sparkAt(b);
+          hopAndBlink();
+          var dnow = data(n);
+          if (dnow && count(n) === dnow.items.length) {
+            var host = box.parentNode && box.parentNode.closest ? box.parentNode.closest(".sheet,.scc,.nowcard,.card") : null;
+            starsOver(host || box.parentNode);
+            toast("خلصتي المرحلة " + num(n) + " ✓");
+          } else {
+            toast("اتعلمت ✓");
+          }
+        }
       });
       box.appendChild(b);
 

@@ -175,3 +175,24 @@
   box-shadow:0 4px 12px rgba(18,52,77,.04);font-size:12.5px;line-height:1.65}
 .sheet .info .lbl{font-size:10px;font-weight:800;color:#1c6fa8;margin-inline-end:5px}
 .sheet .info .tx{font-weight:700;color:#31424f}
+
+/* ---------- حركة قصيرة: رمشة ونطة، شرارة العلامة، نجوم المرحلة ---------- */
+@keyframes ccBlink{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.14)}}
+@keyframes ccHop{0%{transform:translateY(0)}38%{transform:translateY(-9px)}72%{transform:translateY(0)}100%{transform:translateY(0)}}
+@keyframes ccSpark{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.55);opacity:0}}
+@keyframes ccStar{0%{transform:translate(-16px,26px) scale(.6) rotate(-12deg);opacity:0}25%{opacity:1}100%{transform:translate(130px,-96px) scale(1.15) rotate(14deg);opacity:0}}
+
+#charwrap.cc-hop svg{animation:ccHop 280ms ease-out both;will-change:transform}
+#charwrap.cc-blink svg ellipse[fill="#12344d"]{animation:ccBlink 220ms ease-in-out both;transform-box:fill-box;transform-origin:center}
+
+.chk .box{position:relative}
+.chk .box.spark::after{content:"";position:absolute;inset:-5px;border-radius:13px;border:2px solid #8dc2e8;pointer-events:none;animation:ccSpark 240ms ease-out both}
+
+.cc-star{position:absolute;font-size:20px;line-height:1;color:#f2c14e;pointer-events:none;z-index:8;animation:ccStar 520ms ease-out both}
+
+/* الصور الخمسة جانب الكروت — بتظهر لو الملف موجود، وبتختفي لو لسه */
+.pose{width:54px;height:54px;object-fit:contain;flex:none;align-self:flex-start;margin-inline-start:8px;pointer-events:none}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
