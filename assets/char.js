@@ -244,7 +244,7 @@
     $("#today").value = String(S.today);
     $("#daynow").textContent = "اليوم " + ar(S.today) + " من " + ar(S.totalDays);
     $("#grad").hidden = !st.complete;
-    $("#f-late").textContent = st.overdue > 0 ? ("+" + ar(st.overdue)) : "٠";
+    $("#f-late").textContent = st.overdue > 0 ? ("+" + ar(st.overdue)) : "تمام";
     $("#f-latecap").textContent = st.overdue > 0 ? "يوم تأخير" : "مفيش تأخير";
 
     drawCard($("#cardcv"), st.stage);
