@@ -1,14 +1,14 @@
 /* أول ما تفتح: هي بتقول العلاج هياخد قد إيه.
-   من الإجابة دي بيتحسب عدد المراحل، والسلم، وشكل الرفيق، ومدة كل مرحلة (١٠ أيام).
+   من الإجابة دي بيتحسب عدد المراحل، والسلم، وشكل الرفيق، ومدة كل مرحلة (10 أيام).
    العيادة تقدر تعدّلها بعدين، والعلامات اللي علّمتها بتفضل زي ما هي. */
 (function () {
   "use strict";
 
   var KEY = "cc_plan_v1";
-  var AR = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
-  function num(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[Number(d)]; }); }
+  var AR = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+  function num(n) { return String(n); }
   function digits(s) {
-    return String(s || "").replace(/[٠-٩]/g, function (d) { return String(AR.indexOf(d)); }).replace(/[^0-9]/g, "");
+    return String(s || "").replace(/[0-9]/g, function (d) { return String(AR.indexOf(d)); }).replace(/[^0-9]/g, "");
   }
 
   var ob = document.getElementById("onboard");
@@ -42,8 +42,8 @@
   function refresh() {
     var m = currentMonths();
     if (!m) { say(""); return; }
-    if (m < 1 || m > 48) { say("الطول لازم يكون بين شهر و٤٨ شهر.", true); return; }
-    say(num(m) + " شهر · " + num(stagesFor(m)) + " مرحلة، والمرحلة بتتغير كل ١٠ أيام.");
+    if (m < 1 || m > 48) { say("الطول لازم يكون بين شهر و48 شهر.", true); return; }
+    say(num(m) + " شهر · " + num(stagesFor(m)) + " مرحلة، والمرحلة بتتغير كل 10 أيام.");
   }
 
   function pick(months) {
@@ -81,7 +81,7 @@
   function submit() {
     var m = currentMonths();
     if (!m) { say("اختاري من فوق أو اكتبي عدد الشهور الأول.", true); inp.focus(); return; }
-    if (m < 1 || m > 48) { say("الطول لازم يكون بين شهر و٤٨ شهر.", true); return; }
+    if (m < 1 || m > 48) { say("الطول لازم يكون بين شهر و48 شهر.", true); return; }
     if (window.CC_DEMO && window.CC_DEMO.setPlan) window.CC_DEMO.setPlan(m);
     if (window.CC_PLAN && window.CC_PLAN.save) window.CC_PLAN.save();           /* her answer is the plan */
     close();

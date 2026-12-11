@@ -26,8 +26,8 @@
 
   var $ = function (s) { return document.querySelector(s); };
   var el = function (t, c, txt) { var n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; };
-  var AR = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
-  function num(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[Number(d)]; }); }
+  var AR = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+  function num(n) { return String(n); }
 
   /* ---------- what she ticked, kept on this device only ---------- */
   function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
@@ -371,7 +371,7 @@
       msg = "مرحبًا كريستال كلير، عايزة أحجز ميعاد — " + label + " (المرحلة " + n + ")";
     } else if (it.chip === "Doctor") {
       msg = "مرحبًا كريستال كلير، عندي حاجة عايزة أسأل عنها الدكتور: " + label + " (المرحلة " + n + ")";
-      toast("دي حاجة تكلمي فيها العيادة على ٠١٠٢٨٤٤٤٢٨١.");
+      toast("دي حاجة تكلمي فيها العيادة على 01028444281.");
     } else {
       document.dispatchEvent(new CustomEvent("cc:ask", { detail: { topic: it.topic } }));
       if (window.ccView) window.ccView("ask");

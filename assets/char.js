@@ -55,7 +55,7 @@
     return rgb([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
   }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-  function ar(v) { return String(v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; }); }
+  function ar(v) { return String(v); }
 
   /* ---------- the character ----------
      stage 1..20, fade 0..1 (0 = bright, 1 = faded), opts.complete = graduated */

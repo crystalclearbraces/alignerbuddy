@@ -10,11 +10,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/cc-icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/cc-icon-32.png">
 <link rel="preload" href="assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/char.css?v=6">
-<link rel="stylesheet" href="assets/home.css?v=6">
-<link rel="stylesheet" href="assets/ask-buddy.css?v=7">
-<link rel="stylesheet" href="assets/admin.css?v=5">
-<link rel="stylesheet" href="assets/design.css?v=11">
+<link rel="stylesheet" href="assets/char.css?v=7">
+<link rel="stylesheet" href="assets/home.css?v=7">
+<link rel="stylesheet" href="assets/ask-buddy.css?v=8">
+<link rel="stylesheet" href="assets/admin.css?v=6">
+<link rel="stylesheet" href="assets/design.css?v=12">
 </head>
 <body>
 
@@ -33,13 +33,13 @@
     <h1 class="obh" id="obh">العلاج هياخد قد إيه؟</h1>
     <p class="obp" id="obp">اختاري أقرب حاجة، أو اكتبيها.</p>
     <div class="obopts" id="obopts">
-      <button type="button" data-m="6">٦ شهور</button>
-      <button type="button" data-m="12">١٢ شهر</button>
-      <button type="button" data-m="18">١٨ شهر</button>
-      <button type="button" data-m="24">٢٤ شهر</button>
+      <button type="button" data-m="6">6 شهور</button>
+      <button type="button" data-m="12">12 شهر</button>
+      <button type="button" data-m="18">18 شهر</button>
+      <button type="button" data-m="24">24 شهر</button>
     </div>
     <label class="obt" for="obmonths">أو اكتبي الشهور</label>
-    <input class="obin" id="obmonths" type="number" inputmode="numeric" min="1" max="48" placeholder="٩">
+    <input class="obin" id="obmonths" type="number" inputmode="numeric" min="1" max="48" placeholder="9">
     <button class="btn obgo" id="obgo" type="button">يلا نبدأ</button>
     <p class="obnote" id="obnote" role="status"></p>
     <button class="obcancel" id="obcancel" type="button" hidden>إلغاء</button>
@@ -52,7 +52,7 @@
   <div class="view" id="viewBody">
 
     <section class="card bodycard" id="bodycard">
-      <div class="stagetag" id="stagetag">المرحلة ١ من ٣٦</div>
+      <div class="stagetag" id="stagetag">المرحلة 1 من 36</div>
       <div class="stagewrap">
         <div class="glowring" id="ring"></div>
         <div id="charwrap"></div>
@@ -64,7 +64,7 @@
     </section>
 
     <section class="nowcard" id="nowcard" aria-live="polite">
-      <div class="nowstage" id="nowstage">المرحلة ١ من ١٢</div>
+      <div class="nowstage" id="nowstage">المرحلة 1 من 12</div>
       <div class="nowdo" id="nowdo">النهاردة: حاجة واحدة بس</div>
     </section>
 
@@ -86,7 +86,7 @@
     </section>
 
     <section class="planbar" id="planbar" aria-label="خطتك">
-      <div class="ptop"><span class="pstage">المرحلة ١ من ٢٠</span><span class="pday">اليوم ١</span><button class="editplan" id="editplan" type="button">تعديل</button></div>
+      <div class="ptop"><span class="pstage">المرحلة 1 من 20</span><span class="pday">اليوم 1</span><button class="editplan" id="editplan" type="button">تعديل</button></div>
       <div class="pbar"><i></i></div>
     </section>
 
@@ -96,10 +96,10 @@
       <select id="case" class="sel"></select>
       <label class="sl" for="months">طول الخطة</label>
       <select id="months" class="sel">
-        <option value="6">٦ شهور</option>
-        <option value="12" selected>١٢ شهر</option>
-        <option value="18">١٨ شهر</option>
-        <option value="24">٢٤ شهر</option>
+        <option value="6">6 شهور</option>
+        <option value="12" selected>12 شهر</option>
+        <option value="18">18 شهر</option>
+        <option value="24">24 شهر</option>
       </select>
       <label class="sl" for="today">حرّكي اليوم</label>
       <input type="range" id="today" min="1" max="360" step="1" value="6">
@@ -167,25 +167,25 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="adminview" hidden></div>
 
-<script src="assets/store.js?v=8"></script>
-<script src="assets/stages.js?v=8"></script>
+<script src="assets/store.js?v=9"></script>
+<script src="assets/stages.js?v=9"></script>
 <script src="assets/cases/spacing.js?v=8"></script>
 <script src="assets/cases/crowding.js?v=8"></script>
 <script src="assets/cases/openbite.js?v=8"></script>
 <script src="assets/cases/protrusion.js?v=8"></script>
 <script src="assets/cases/crossbite.js?v=8"></script>
-<script src="assets/tooth.js?v=8"></script>
-<script src="assets/face.js?v=8"></script>
-<script src="assets/char.js?v=8"></script>
-<script src="assets/home.js?v=7"></script>
-<script src="assets/start.js?v=7"></script>
-<script src="assets/videos.js?v=2" defer></script>
-<script src="assets/visit.js?v=2" defer></script>
-<script src="assets/nav.js?v=7"></script>
-<script src="assets/auth-ui.js?v=10"></script>
-<script src="assets/pwa.js?v=8"></script>
-<script src="assets/boot-guard.js?v=2" defer></script>
-<script type="module" src="assets/buddy-mount.js?v=8"></script>
+<script src="assets/tooth.js?v=9"></script>
+<script src="assets/face.js?v=9"></script>
+<script src="assets/char.js?v=9"></script>
+<script src="assets/home.js?v=8"></script>
+<script src="assets/start.js?v=8"></script>
+<script src="assets/videos.js?v=3" defer></script>
+<script src="assets/visit.js?v=3" defer></script>
+<script src="assets/nav.js?v=8"></script>
+<script src="assets/auth-ui.js?v=11"></script>
+<script src="assets/pwa.js?v=9"></script>
+<script src="assets/boot-guard.js?v=3" defer></script>
+<script type="module" src="assets/buddy-mount.js?v=9"></script>
 <script type="module" src="assets/admin.js"></script>
 </body>
 </html>

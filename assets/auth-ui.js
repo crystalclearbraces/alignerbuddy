@@ -5,8 +5,8 @@
   var S = window.CCStore;
   if (!S) return;
 
-  var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  var AR = ["0","1","2","3","4","5","6","7","8","9"];
+  function ar(n) { return String(n); }
 
   /* ---------- زرار الدخول في الهيدر ---------- */
   var head = document.querySelector("header.top");
@@ -46,15 +46,15 @@
       '<div class="astep" id="astep1">' +
         '<label class="albl" for="aname">الاسم</label>' +
         '<input class="ain" id="aname" type="text" autocomplete="name" placeholder="اسمك">' +
-        '<label class="albl" for="aid">رقم الموبايل (بكود الدولة ٢٠)</label>' +
+        '<label class="albl" for="aid">رقم الموبايل (بكود الدولة 20)</label>' +
         '<div class="arow"><span class="acc" id="acc">+20</span>' +
-        '<input class="ain" id="aid" type="tel" inputmode="tel" autocomplete="tel" placeholder="٠١٠xxxxxxxx"></div>' +
+        '<input class="ain" id="aid" type="tel" inputmode="tel" autocomplete="tel" placeholder="010xxxxxxxx"></div>' +
         '<label class="albl" for="amail">الإيميل (الكود بيتبعت عليه)</label>' +
         '<input class="ain" id="amail" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com">' +
         '<button class="btn ago" id="asend" type="button">ابعتيلي الكود على الإيميل</button>' +
       '</div>' +
       '<div class="astep" id="astep2" hidden>' +
-        '<label class="albl" for="acode">الكود (٦ أرقام)</label>' +
+        '<label class="albl" for="acode">الكود (6 أرقام)</label>' +
         '<input class="ain acode" id="acode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="______">' +
         '<button class="btn ago" id="averify" type="button">تأكيد</button>' +
         '<button class="alink" id="aresend" type="button">ابعتيه تاني</button>' +

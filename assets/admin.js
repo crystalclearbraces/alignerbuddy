@@ -17,7 +17,7 @@ const CASES = [
 
 const CARDS = [
   { id: 'change', text: 'النهاردة يوم تغيير القالب. البسي الجديد قبل ما تنامي، وقوليلنا إزاي حسّيتي.' },
-  { id: 'wear', text: 'إزاي الإلينر معاكي؟ لو أقل من ٢٢ ساعة، خديها واحدة واحدة النهاردة.' },
+  { id: 'wear', text: 'إزاي الإلينر معاكي؟ لو أقل من 22 ساعة، خديها واحدة واحدة النهاردة.' },
   { id: 'photo', text: 'ابعتيلنا صورة تقدّمك من نفس الزاوية اللي بدأتي بيها — بنشوف الفرق أحسن منك.' },
   { id: 'visit', text: 'فاكرة معاد المراجعة؟ لو محتاجة تغيّريه، قوليلنا قبلها بيوم.' },
   { id: 'care', text: 'اغسلي الإلينر بميّة فاترة وصابون سايل، وميّة سخنة لأ خالص.' }
@@ -26,17 +26,17 @@ const CARDS = [
 const SEED = {
   patients: [
     {
-      id: 'p1', name: 'سارة محمد', phone: '٠١٠٠٠٠٠٠٠٠١', months: 12, stage: 9, caseKey: 'crowding',
+      id: 'p1', name: 'سارة محمد', phone: '01000000001', months: 12, stage: 9, caseKey: 'crowding',
       notes: [
         { text: 'النهاردة يوم تغيير القالب. البسي الجديد قبل ما تنامي.', at: 'قبل يومين' },
-        { text: 'ابعتيلنا صورة تقدّمك من نفس الزاوية.', at: 'قبل ٥ أيام' },
+        { text: 'ابعتيلنا صورة تقدّمك من نفس الزاوية.', at: 'قبل 5 أيام' },
         { text: 'فاكرة معاد المراجعة؟ لو محتاجة تغيّريه، قوليلنا.', at: 'قبل أسبوع' }
       ]
     },
     {
-      id: 'p2', name: 'منة أحمد', phone: '٠١٠٠٠٠٠٠٠٠٢', months: 18, stage: 22, caseKey: 'spacing',
+      id: 'p2', name: 'منة أحمد', phone: '01000000002', months: 18, stage: 22, caseKey: 'spacing',
       notes: [
-        { text: 'اغسلي الإلينر بميّة فاترة وصابون سايل، وميّة سخنة لأ خالص.', at: 'قبل ٣ أيام' }
+        { text: 'اغسلي الإلينر بميّة فاترة وصابون سايل، وميّة سخنة لأ خالص.', at: 'قبل 3 أيام' }
       ]
     }
   ]
@@ -57,7 +57,7 @@ function load() {
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
 function stagesFor(months) { return Math.max(3, Math.round(Number(months) * 3)); }
-function ar(n) { return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+function ar(n) { return String(n); }
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 function caseLabel(k) { const c = CASES.find(x => x.key === k); return c ? c.label : 'تزاحم'; }
 
@@ -132,9 +132,9 @@ function renderHome(body) {
   body.appendChild(el('h2', 'adm-h', 'مراجعة المحتوى'));
   body.appendChild(el('p', 'adm-sub', 'كل حاجة زي ما المريضة هتشوفها، مفتوحة من غير قفل ولا تمويه.'));
   const nav = el('div', 'plist');
-  nav.appendChild(navRow('كل المراحل — ٥ حالات', '٥٤ مرحلة لكل حالة، مفتوحة كلها، والأربع سطور كاملة', 'stages'));
+  nav.appendChild(navRow('كل المراحل — 5 حالات', '54 مرحلة لكل حالة، مفتوحة كلها، والأربع سطور كاملة', 'stages'));
   nav.appendChild(navRow('الشخصيات الخمسة', 'كل شكل جنب بعضه، وبمراحل من الأول للآخر', 'chars'));
-  nav.appendChild(navRow('مكتبة بادي', '٤٤ موضوع · نص الرد · المصدر اللي اتبنى عليه', 'library'));
+  nav.appendChild(navRow('مكتبة بادي', '44 موضوع · نص الرد · المصدر اللي اتبنى عليه', 'library'));
   body.appendChild(nav);
 
   body.appendChild(el('h2', 'adm-h', 'اسألي بادي من ناحية العيادة'));
@@ -161,7 +161,7 @@ function renderPatient(body, id) {
 
   const plan = el('div', 'adm-card');
   plan.appendChild(el('h2', 'adm-h', 'تعديل الخطة'));
-  plan.appendChild(el('p', 'adm-sub', 'طول الخطة هو اللي بيحدد عدد المراحل: ٦ شهور = ١٨ مرحلة، ١٢ شهر = ٣٦، ١٨ شهر = ٥٤.'));
+  plan.appendChild(el('p', 'adm-sub', 'طول الخطة هو اللي بيحدد عدد المراحل: 6 شهور = 18 مرحلة، 12 شهر = 36، 18 شهر = 54.'));
   plan.appendChild(el('label', 'adm-lbl', 'طول الخطة'));
   const sel = el('select', 'adm-sel');
   [6, 9, 12, 18, 24].forEach(m => {
@@ -281,7 +281,7 @@ function renderChars(body) {
   body.appendChild(grid);
 
   body.appendChild(el('h2', 'adm-h', 'كل شخصية في كل مرحلة'));
-  body.appendChild(el('p', 'adm-sub', 'شريط كامل لكل حالة — ٥٤ شكل من أول مرحلة لآخرها.'));
+  body.appendChild(el('p', 'adm-sub', 'شريط كامل لكل حالة — 54 شكل من أول مرحلة لآخرها.'));
   CASES.forEach(c => {
     const box = el('div', 'adm-card');
     box.appendChild(el('div', 'adm-char-t', c.label));
