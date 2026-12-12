@@ -35,7 +35,7 @@ body.kbd .askmain{padding-top:6px}
 .askmain{
   flex:1 1 auto;min-height:0;display:flex;
   width:100%;max-width:760px;margin:0 auto;box-sizing:border-box;
-  padding:14px 12px calc(10px + env(safe-area-inset-bottom));
+  padding:14px 12px calc(22px + env(safe-area-inset-bottom));
 }
 .askchips{display:none}
 
@@ -71,9 +71,14 @@ body.kbd .askmain{padding-top:6px}
 #buddy .buddy-more{font-size:14px;padding:9px 16px}
 
 /* ---- خانة الكتابة ---- */
-#buddy .buddy-input input{font-size:16px;padding:14px 16px}
+#buddy .buddy-input input,#buddy .buddy-input textarea{font-size:16px;padding:8px 16px}
+#buddy .buddy-field::before{height:13px;background:linear-gradient(to bottom,#fff 0,#fff 13px,rgba(255,255,255,0) 13px)}
+#buddy .buddy-input textarea{outline:none}
+#buddy .buddy-field{border-radius:20px;padding:4px 0}
 #buddy .buddy-send{font-size:16px;padding:14px 20px;flex:0 0 auto}
 #buddy .buddy-input{box-shadow:0 -6px 16px rgba(18,52,77,.04)}
+/* الاقتراحات تحت خانة الكتابة */
+#buddy .buddy-chips{margin-top:2px}
 
 /* على الشاشات الكبيرة نقفل العرض شوية */
 @media (min-width:820px){

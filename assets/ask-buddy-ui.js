@@ -37,17 +37,46 @@ export function mountAskBuddy(root, options) {
     const chat = el('div', 'buddy-chat');
     const chips = el('div', 'buddy-chips');
     const form = el('form', 'buddy-input');
-    const input = el('input');
+    const input = el('textarea');
+    input.setAttribute('rows', '1');
     input.setAttribute('placeholder', 'اكتبي سؤالك هنا');
     input.setAttribute('aria-label', 'سؤالك');
+    input.setAttribute('enterkeyhint', 'send');
+    /* الصندوق بيكبر مع الكلام، لحد ٥ سطور، وبعدها بيتسكرول */
+    function grow() {
+        try {
+            input.style.height = 'auto';
+            const cs = getComputedStyle(input);
+            const cap = parseFloat(cs.maxHeight) || 150;
+            const floor = parseFloat(cs.minHeight) || 0;
+            input.style.height = Math.max(floor, Math.min(input.scrollHeight, cap)) + 'px';
+            /* بنثبت السكرول على أول السطر، عشان ميبقاش في نص سطر مقطوع فوق عند الحد */
+            const lh = parseFloat(getComputedStyle(input).lineHeight) || 0;
+            if (lh > 0 && input.scrollHeight > input.clientHeight + 1) {
+                input.scrollTop = Math.floor(input.scrollTop / lh) * lh;
+            }
+        } catch (e) { }
+    }
+    input.addEventListener('input', grow);
+    /* Enter يبعت زي الأول، وShift+Enter ينزّل سطر جديد */
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+            e.preventDefault();
+            try { form.requestSubmit(); } catch (err) { sendBtn.click(); }
+        }
+    });
+    /* الشكل (الحدود والزوايا والقَص) على الغلاف، والنص جواه.
+       كده أي حاجة تعدي حد الغلاف بتتقص عليه فعلاً، ومفيش نص بيطلع بره الشكل. */
+    const field = el('div', 'buddy-field');
+    field.appendChild(input);
     const sendBtn = el('button', 'buddy-send', 'ابعتي');
     sendBtn.type = 'submit';
-    form.appendChild(input);
+    form.appendChild(field);
     form.appendChild(sendBtn);
 
     root.appendChild(chat);
-    root.appendChild(chips);
     root.appendChild(form);
+    root.appendChild(chips);
 
     if (opts.demo !== false) {
         const demoRow = el('div', 'buddy-demo');
@@ -218,6 +247,9 @@ export function mountAskBuddy(root, options) {
             unknownCard(reply);
         }
         input.value = '';
+        try {
+            input.style.height = '';
+        } catch (e) { }
         if (chat && chat.scrollTo) chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
     }
 

@@ -2,7 +2,7 @@
    نفس التطبيق ونفس الجهاز: المرضى هنا بيانات تجريبية على الجهاز بس،
    والإشعارات مش بتتبعت لحد — بتتسجل عشان تشوفي الشكل والكلام.
    والمكتبة هنا هي نفس مكتبة بادي بالحرف، مقروءة من ملفاتها، مش نسخة تانية. */
-import { mountAskBuddy } from './ask-buddy-ui.js?v=9';
+import { mountAskBuddy } from './ask-buddy-ui.js?v=10';
 import { TOPICS } from './ask-buddy-engine.js';
 import { refsFor } from './ask-buddy-refs.js';
 

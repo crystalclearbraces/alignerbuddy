@@ -45,7 +45,8 @@ import './assets/buddy-mount.js?v=1';
 
 /* أول ما تكتب، المحادثة تفضل على آخر حاجة */
 document.addEventListener('focusin', function (e) {
-  if (!e.target || e.target.tagName !== 'INPUT') return;
+  var tg = e.target && e.target.tagName;
+  if (tg !== 'INPUT' && tg !== 'TEXTAREA') return;
   var chat = document.querySelector('.buddy-chat');
   if (chat) setTimeout(function () { chat.scrollTop = chat.scrollHeight; }, 320);
 });
