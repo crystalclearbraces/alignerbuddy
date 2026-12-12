@@ -2,7 +2,10 @@
 (function () {
   if (!("serviceWorker" in navigator)) return;
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").then(function (reg) {
+    /* النسخة في اللينك + updateViaCache: none معناها إن المتصفح بيجيب ملف
+       عامل الخدمة من الشبكة كل مرة، مش من كاشه، فأي تحديث بيوصل على طول. */
+    navigator.serviceWorker.register("sw.js?v=3", { updateViaCache: "none" }).then(function (reg) {
+      if (reg && reg.update) { try { reg.update(); } catch (e) {} }
       document.documentElement.setAttribute("data-sw", "on");
     }).catch(function (e) {
       document.documentElement.setAttribute("data-sw", "off");
