@@ -1,5 +1,5 @@
 /* عامل الخدمة: التطبيق يفتح من غير نت، والصفحة دايمًا بتيجي من الشبكة الأول. */
-var CACHE = "alignerbuddy-v2";
+var CACHE = "alignerbuddy-v3";
 var SHELL = [
   "./manifest.webmanifest",
   "./assets/icon-192.png",
@@ -27,14 +27,36 @@ self.addEventListener("message", function (e) {
   }
 });
 
-/* الصفحة والملفات: الشبكة الأول دايمًا، والكاش بس لما النت يقطع.
-   كده أي تحديث بيوصل من غير ما نسخة قديمة تقفل الشاشة. */
+/* الصفحة: من الشبكة دايمًا، وبنعدّي كاش المتصفح نفسه كمان،
+   عشان لو المتصفح معاه نسخة قديمة من الصفحة ميرجّعهاش.
+   والكاش بس لما النت يقطع فعلاً. */
+var OFFLINE = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بادي</title><body style="font-family:system-ui,sans-serif;background:#eaf4fd;color:#0f173c;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center"><div><p style="font-size:18px;margin:0 0 8px">مفيش نت دلوقتي</p><p style="font-size:14px;color:#4b5563;margin:0">جرّبي تاني أول ما الشبكة ترجع.</p></div></body></html>';
+
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  if (req.mode === "navigate") {
+    e.respondWith(fetch(req, { cache: "no-store" }).then(function (r) {
+      if (r && r.status === 200 && r.type === "basic") {
+        var copy = r.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      }
+      return r;
+    }).catch(function () {
+      return caches.match(req).then(function (m) {
+        if (m) return m;
+        return caches.match("./index.html").then(function (h) {
+          return h || new Response(OFFLINE, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+        });
+      });
+    }));
+    return;
+  }
+
+  /* الملفات: الشبكة الأول، والكاش بس لو النت قطع */
   e.respondWith(fetch(req).then(function (r) {
     if (r && r.status === 200 && r.type === "basic") {
       var copy = r.clone();
@@ -42,11 +64,7 @@ self.addEventListener("fetch", function (e) {
     }
     return r;
   }).catch(function () {
-    return caches.match(req).then(function (m) {
-      if (m) return m;
-      if (req.mode === "navigate") return caches.match("./");
-      return Response.error();
-    });
+    return caches.match(req).then(function (m) { return m || Response.error(); });
   }));
 });
 

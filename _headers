@@ -2,7 +2,19 @@
   Cache-Control: no-cache, must-revalidate
 
 /index.html
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store
+
+/ask.html
+  Cache-Control: no-store
+
+/ask
+  Cache-Control: no-store
+
+/admin.html
+  Cache-Control: no-store
+
+/library.html
+  Cache-Control: no-store
 
 /go.html
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store
