@@ -557,3 +557,10 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 .vclose{position:absolute;top:-8px;inset-inline-end:-4px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#12344d;font-size:15px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
 .vcap{margin:0;color:#eaf3fb;font-size:12.5px;line-height:1.7;text-align:center;font-weight:800}
 .vyt{color:#9fd4ff;font-size:12px;font-weight:800;text-decoration:none}
+
+/* قفل التمرير: أي شيت بيتفتح بيقفل body، بس الصفحة كانت بتفضل تتزحلق تحته
+   لأن html هو اللي بيتمرّر. القاعدة دي بتقفل الاتنين، وبتشيل تسريب السكرول بين الطبقات. */
+html:has(body.auth-open),
+html:has(body[style*="overflow: hidden"]){overflow:hidden}
+body.auth-open{overscroll-behavior:none}
+.authsheet,.sheet,.sheetwrap,.buddy-sheet{overscroll-behavior:contain}
