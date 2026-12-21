@@ -384,9 +384,67 @@ function toast(msg) {
   toast._h = setTimeout(() => t.classList.remove('on'), 2600);
 }
 
+
+/* ---------- قفل لوحة العيادة ----------
+   اللوحة للعيادة بس. القفل ده معاينة على الجهاز، مش مصادقة حقيقية:
+   المصادقة الحقيقية بتتقرر على السيرفر لما يبقى موجود، بمطابقة الرقم مع قائمة
+   موظفي العيادة. لحد ساعتها الرقم اللي بيفتح هنا هو رقم العيادة اللي في store.js. */
+var CLINIC_UNLOCK_KEY = 'cc_clinic_unlock_v1';
+var CLINIC_UNLOCK_PHONES = ['201099349944'];
+function clinicDigits(v) {
+  var d = String(v || '').replace(/[\u0660-\u0669]/g, function (c) { return String('0123456789'['\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(c)]); }).replace(/[^0-9]/g, '');
+  if (d.indexOf('00') === 0) d = d.slice(2);
+  if (d.length === 11 && d.charAt(0) === '0') d = '20' + d.slice(1);
+  else if (d.length === 10 && d.charAt(0) === '1') d = '20' + d;
+  return d;
+}
+function clinicUnlocked() {
+  try { if (localStorage.getItem(CLINIC_UNLOCK_KEY) === '1') return true; } catch (e) {}
+  try { var S = window.CCStore; if (S && S.isClinic && S.isClinic()) return true; } catch (e) {}
+  return false;
+}
+function renderLock(host) {
+  host.hidden = false;
+  document.body.style.overflow = 'hidden';
+  host.innerHTML = '';
+  var wrap = el('div', 'adm-lock');
+  wrap.appendChild(el('h2', 'adm-lock-h', 'لوحة العيادة'));
+  wrap.appendChild(el('p', 'adm-lock-p', 'الصفحة دي للعيادة بس. اكتبي رقم موبايل العيادة مرة واحدة، والجهاز ده هيفضل فاتح بعد كده.'));
+  var input = document.createElement('input');
+  input.className = 'adm-lock-in';
+  input.type = 'tel';
+  input.inputMode = 'tel';
+  input.placeholder = '01xxxxxxxxx';
+  input.setAttribute('aria-label', 'رقم موبايل العيادة');
+  wrap.appendChild(input);
+  var btn = el('button', 'adm-lock-go', 'افتحي اللوحة');
+  btn.type = 'button';
+  wrap.appendChild(btn);
+  var err = el('p', 'adm-lock-err', 'الرقم ده مش رقم عيادة.');
+  err.hidden = true;
+  wrap.appendChild(err);
+  var back = el('a', 'adm-lock-back', 'رجوع لواجهة المريضة');
+  back.href = 'index.html';
+  wrap.appendChild(back);
+  host.appendChild(wrap);
+  function go() {
+    if (CLINIC_UNLOCK_PHONES.indexOf(clinicDigits(input.value)) >= 0) {
+      try { localStorage.setItem(CLINIC_UNLOCK_KEY, '1'); } catch (e) {}
+      open();
+      return;
+    }
+    err.hidden = false;
+    input.focus();
+  }
+  btn.addEventListener('click', go);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  setTimeout(function () { input.focus(); }, 120);
+}
+
 function open() {
   const v = document.getElementById('adminview');
   if (!v) return;
+  if (!clinicUnlocked()) { renderLock(v); return; }
   view = 'list'; openId = null; pickedCard = null;
   v.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -410,6 +468,8 @@ function renderBuddyOnly(body) {
 }
 
 window.ccAdminOpen = function (v) {
+  const host0 = document.getElementById('adminview');
+  if (host0 && !clinicUnlocked()) { renderLock(host0); return; }
   view = v || 'stages';
   openId = null; pickedCard = null;
   const host = document.getElementById('adminview');
