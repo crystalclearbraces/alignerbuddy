@@ -15,12 +15,6 @@
     notes: "cc_notifications_v1"
   };
 
-  /* ⚠️ معاينة بس: دي مش مصادقة ولا تسجيل دخول للعيادة.
-     الأرقام دي بتدخل لوحة العيادة في النسخة التجريبية على الجهاز، عشان تشوفي الشكل.
-     لما السيرفر يبقى موجود، الدور لازم يتقرر من السيرفر وقت إنشاء الحساب،
-     بمطابقة رقم الموبايل مع قائمة موظفي العيادة الحقيقية اللي هي بتديرها.
-     ممنوع تتحول القائمة دي لتسجيل دخول العيادة الافتراضي. */
-  var PREVIEW_CLINIC_PHONES = ["201099349944"];
 
   function normPhone(v) {
     var d = String(v || "").replace(/[٠-٩]/g, function (c) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); }).replace(/[^0-9]/g, "");
@@ -46,7 +40,6 @@
   /* ---------- الحساب ---------- */
   function me() { var a = read(K.auth, null); return a && a.verifiedAt ? a : null; }
   function role() { var a = me(); return a ? a.role : "guest"; }
-  function isClinic() { return role() === "clinic"; }
 
   function makeCode() {
     var c = "";
@@ -84,7 +77,7 @@
       name: o.name || "",
       phone: o.phone || (o.method === "phone" ? o.identifier : ""),
       email: o.email || (o.method === "email" ? o.identifier : ""),
-      role: PREVIEW_CLINIC_PHONES.indexOf(o.phone || o.identifier) >= 0 ? "clinic" : "patient", /* معاينة: يتغيّر لفحص سيرفر */
+      role: "patient", /* مفيش دور عيادة في المتصفح: صلاحية العيادة بتتقرر على السيرفر */
       verifiedAt: new Date().toISOString()
     };
     write(K.auth, account);
@@ -123,7 +116,7 @@
   window.CCStore = {
     mode: "local",
     keys: K,
-    me: me, role: role, isClinic: isClinic,
+    me: me, role: role,
     startCode: startCode, verifyCode: verifyCode, signOut: signOut,
     normPhone: normPhone, normEmail: normEmail,
     plan: plan, savePlan: savePlan,

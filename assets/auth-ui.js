@@ -26,8 +26,6 @@
       btn.textContent = "دخول";
       btn.classList.remove("in");
     }
-    var admin = document.getElementById("adminopen");
-    if (admin) admin.hidden = !S.isClinic() ? false : false; /* العيادة تفضل ظاهرة للتجربة */
   }
 
   /* ---------- شيت الدخول ---------- */
